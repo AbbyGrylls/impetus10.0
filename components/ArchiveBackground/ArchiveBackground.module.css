@@ -1,0 +1,266 @@
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: #e4e3e0;
+  color: #222;
+  contain: strict;
+}
+
+.jitter {
+  position: absolute;
+  inset: 0;
+  animation: jitter 2.3s steps(1, end) infinite;
+}
+
+/* Six uneven columns. Widths total 118; 9 of the first and of the last
+   sit outside the screen. */
+.columns {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  margin-left: -9%;
+  width: 118%;
+}
+
+.column {
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border-right: 1px solid rgba(40, 40, 40, 0.28);
+  box-shadow: inset 6px 0 12px -8px rgba(0, 0, 0, 0.3);
+}
+.column:nth-child(2) { background: #ebeae7; }
+.column:nth-child(3) { background: #dddcd8; }
+.column:nth-child(5) { background: #e9e8e4; }
+.column:nth-child(6) { background: #dfdeda; }
+
+.track { will-change: transform; }
+.up { animation: scrollUp linear infinite; }
+.down { animation: scrollDown linear infinite; }
+
+/* No margin or gap between copies, so -50% is exactly one copy. */
+.copy {
+  display: flow-root;
+  padding: 0 clamp(4px, 0.8vw, 16px);
+  font-size: calc(clamp(6px, 0.72vw, 14px) * var(--size));
+  line-height: 1.12;
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.copy > * { margin: 0 0 0.55em; }
+.copy > :nth-child(3n) { transform: translateX(0.6px) rotate(0.12deg); }
+.copy > :nth-child(4n) { opacity: 0.7; }
+.copy > :nth-child(7n) { transform: rotate(-0.16deg); opacity: 0.85; }
+
+.p { text-indent: 1.2em; }
+
+.copy .h {
+  margin-top: 0.8em;
+  padding: 0.35em 0;
+  border-block: 3px double rgba(30, 30, 30, 0.65);
+  font-size: 1.85em;
+  line-height: 1;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  hyphens: manual;
+}
+
+.s {
+  font-size: 1.28em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.b {
+  padding: 0.4em;
+  border: 1px solid rgba(30, 30, 30, 0.55);
+  font-size: 1.15em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.n {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid rgba(30, 30, 30, 0.4);
+  font-style: italic;
+  text-align: center;
+}
+
+.fade,
+.wear,
+.spot,
+.specks {
+  position: absolute;
+  inset: 0;
+}
+
+/* The paper bleaches from left to right, in patches rather than blur */
+.fade {
+  background:
+    radial-gradient(ellipse 14% 26% at 58% 18%, rgba(232, 231, 228, 0.6), transparent 75%),
+    radial-gradient(ellipse 18% 22% at 72% 76%, rgba(232, 231, 228, 0.55), transparent 75%),
+    radial-gradient(ellipse 10% 30% at 88% 52%, rgba(232, 231, 228, 0.6), transparent 75%),
+    linear-gradient(
+      93deg,
+      transparent 18%,
+      rgba(232, 231, 228, 0.18) 42%,
+      rgba(232, 231, 228, 0.48) 66%,
+      rgba(232, 231, 228, 0.74) 100%
+    );
+}
+
+.wear {
+  background:
+    radial-gradient(ellipse 4% 6% at 23% 31%, rgba(75, 75, 72, 0.12), transparent 75%),
+    radial-gradient(ellipse 7% 4% at 64% 71%, rgba(60, 60, 58, 0.1), transparent 75%),
+    radial-gradient(ellipse 80% 75% at 46% 50%, transparent 55%, rgba(30, 30, 28, 0.24));
+}
+
+.specks {
+  width: 100%;
+  height: 100%;
+  fill: #1c1c1b;
+}
+
+/* White light falling on the top right corner */
+.spot {
+  background: radial-gradient(
+    ellipse 48% 62% at 91% 6%,
+    rgba(255, 255, 255, 0.97),
+    rgba(255, 255, 255, 0.72) 35%,
+    transparent 75%
+  );
+}
+
+.foldH,
+.foldV { position: absolute; }
+
+.foldH {
+  left: -1%;
+  right: -1%;
+  top: calc(50% - 14px);
+  height: 28px;
+  transform: rotate(-0.15deg);
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.09) 43%,
+    rgba(25, 25, 25, 0.48) 49%,
+    rgba(255, 255, 255, 0.85) 54%,
+    rgba(0, 0, 0, 0.07) 62%,
+    transparent
+  );
+}
+
+/* Broken, uneven crease line along the horizontal fold */
+.foldH::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    91deg,
+    rgba(25, 25, 25, 0.5) 0 17px,
+    transparent 17px 23px,
+    rgba(25, 25, 25, 0.25) 23px 61px,
+    transparent 61px 74px
+  );
+  filter: blur(0.6px);
+}
+
+.foldV {
+  top: -1%;
+  bottom: -1%;
+  left: calc(50% - 11px);
+  width: 22px;
+  transform: rotate(0.12deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 0, 0, 0.1) 44%,
+    rgba(30, 30, 30, 0.38) 50%,
+    rgba(255, 255, 255, 0.75) 56%,
+    transparent
+  );
+}
+
+.grain {
+  position: absolute;
+  inset: -80px;
+  opacity: 0.17;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.6s steps(1, end) infinite;
+}
+
+.flicker {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  animation: flicker 3.7s steps(1, end) infinite;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background: #f1f0ed;
+}
+
+@keyframes scrollUp {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+
+@keyframes scrollDown {
+  from { transform: translate3d(0, -50%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes jitter {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  9% { transform: translate(0.8px, -0.5px); }
+  17% { transform: translate(-0.4px, 0.3px); }
+  31% { transform: translate(-1.1px, -0.6px) rotate(-0.05deg); }
+  38% { transform: translate(0.3px, 0.2px); }
+  52% { transform: translate(0.6px, 1px); }
+  63% { transform: translate(-0.3px, -0.2px) rotate(0.07deg); }
+  71% { transform: translate(1.3px, 0.4px); }
+  86% { transform: translate(-0.7px, 0.7px); }
+  93% { transform: translate(0.2px, -0.9px); }
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-31px, 17px); }
+  40% { transform: translate(23px, -41px); }
+  60% { transform: translate(-47px, -13px); }
+  80% { transform: translate(37px, 29px); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0; }
+  13% { opacity: 0.025; }
+  16% { opacity: 0.006; }
+  44% { opacity: 0.018; }
+  47% { opacity: 0; }
+  72% { opacity: 0.035; }
+  75% { opacity: 0.01; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jitter,
+  .track,
+  .grain,
+  .flicker {
+    animation: none;
+    will-change: auto;
+  }
+}
