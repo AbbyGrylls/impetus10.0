@@ -1,9 +1,11 @@
-import IntroHero from "@/components/IntroHero/IntroHero";
+import ImpetusIntro from "@/components/ImpetusIntro/ImpetusIntro";
 
 export default function Home() {
   return (
     <main>
-      <IntroHero />
+      <ImpetusIntro>
+        <div> </div>
+      </ImpetusIntro>
       {/* the rest of your page */}
     </main>
   );
