@@ -1,0 +1,274 @@
+.pageFade {
+  animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.teamTransitionNext {
+  animation: liquidSlideNext 0.55s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+.teamTransitionPrev {
+  animation: liquidSlidePrev 0.55s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+.cardReveal {
+  animation: cardUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Moving IMPETUS X Background Holograms */
+.holoLayer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.holoTrackTop {
+  position: absolute;
+  top: 18%;
+  left: -10%;
+  display: flex;
+  gap: 6rem;
+  white-space: nowrap;
+  animation: holoDriftLeft 36s linear infinite;
+}
+
+.holoTrackBottom {
+  position: absolute;
+  bottom: 10%;
+  left: -15%;
+  display: flex;
+  gap: 6rem;
+  white-space: nowrap;
+  animation: holoDriftRight 42s linear infinite;
+}
+
+.holoText {
+  font-size: clamp(5rem, 13vw, 12rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+  text-transform: uppercase;
+}
+
+.holoRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(680px, 90vw);
+  height: min(680px, 90vw);
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.035) 0%,
+    rgba(255, 255, 255, 0.01) 45%,
+    transparent 70%
+  );
+  animation: holoPulse 8s ease-in-out infinite alternate;
+}
+
+/* Glowing Purple Background Flames */
+.purpleFlameLeft {
+  position: absolute;
+  bottom: -10%;
+  left: 4%;
+  width: min(520px, 70vw);
+  height: min(640px, 82vh);
+  border-radius: 45% 55% 60% 40% / 70% 65% 35% 30%;
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    rgba(216, 180, 254, 0.52) 0%,
+    rgba(168, 85, 247, 0.36) 28%,
+    rgba(126, 34, 206, 0.18) 54%,
+    transparent 76%
+  );
+  filter: blur(40px) drop-shadow(0 0 60px rgba(168, 85, 247, 0.45));
+  mix-blend-mode: screen;
+  animation: flameRise 8s ease-in-out infinite alternate;
+}
+
+.purpleFlameCenter {
+  position: absolute;
+  bottom: -14%;
+  left: 50%;
+  width: min(640px, 86vw);
+  height: min(680px, 86vh);
+  transform: translateX(-50%);
+  border-radius: 52% 48% 44% 56% / 68% 72% 28% 32%;
+  background: radial-gradient(
+    ellipse at 50% 82%,
+    rgba(233, 213, 255, 0.48) 0%,
+    rgba(168, 85, 247, 0.34) 30%,
+    rgba(107, 33, 168, 0.16) 58%,
+    transparent 78%
+  );
+  filter: blur(44px) drop-shadow(0 0 75px rgba(168, 85, 247, 0.45));
+  mix-blend-mode: screen;
+  animation: flameSway 10s ease-in-out infinite alternate;
+}
+
+.purpleFlameRight {
+  position: absolute;
+  bottom: -8%;
+  right: 4%;
+  width: min(500px, 66vw);
+  height: min(620px, 80vh);
+  border-radius: 58% 42% 46% 54% / 72% 60% 40% 28%;
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    rgba(216, 180, 254, 0.5) 0%,
+    rgba(168, 85, 247, 0.34) 28%,
+    rgba(126, 34, 206, 0.16) 55%,
+    transparent 76%
+  );
+  filter: blur(40px) drop-shadow(0 0 60px rgba(168, 85, 247, 0.45));
+  mix-blend-mode: screen;
+  animation: flameRise 9s ease-in-out infinite alternate-reverse;
+}
+
+/* ReactBits ProfileCard 3D Perspective */
+.profileCardWrapper {
+  perspective: 900px;
+}
+
+.profileCard {
+  transform-style: preserve-3d;
+  will-change: transform;
+  border-radius: 6px;
+}
+
+.profileGlassBar {
+  transform: translateZ(32px);
+}
+
+@keyframes holoDriftLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes holoDriftRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes holoPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes flameRise {
+  0% {
+    transform: translateY(16px) scaleX(0.94) scaleY(0.92);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-18px) scaleX(1.04) scaleY(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-6px) scaleX(0.98) scaleY(1.02);
+    opacity: 0.85;
+  }
+}
+
+@keyframes flameSway {
+  0% {
+    transform: translateX(-50%) translateY(12px) scale(0.95);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateX(-48%) translateY(-20px) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-52%) translateY(-8px) scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes liquidSlideNext {
+  0% {
+    opacity: 0;
+    transform: translate3d(70px, 0, 0) skewX(-9deg) scaleX(1.06) scaleY(0.96);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(-8px, 0, 0) skewX(2.5deg) scaleX(0.99) scaleY(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewX(0deg) scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes liquidSlidePrev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-70px, 0, 0) skewX(9deg) scaleX(1.06) scaleY(0.96);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(8px, 0, 0) skewX(-2.5deg) scaleX(0.99) scaleY(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewX(0deg) scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes cardUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageFade,
+  .teamTransitionNext,
+  .teamTransitionPrev,
+  .cardReveal,
+  .holoTrackTop,
+  .holoTrackBottom,
+  .holoRing,
+  .purpleFlameLeft,
+  .purpleFlameCenter,
+  .purpleFlameRight {
+    animation: none;
+  }
+  .profileCard,
+  .profileGlassBar {
+    transform: none !important;
+  }
+}
