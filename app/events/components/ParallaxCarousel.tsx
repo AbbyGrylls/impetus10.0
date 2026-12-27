@@ -1,4 +1,5 @@
 "use client";
+import EventShader from "./EventShader";
 
 import {
   forwardRef,
@@ -15,8 +16,7 @@ export type EventCard = {
   date?: string;
   location?: string;
   description?: string;
-  image: string;
-  imageAlt?: string;
+
   href?: string;
   tag?: string;
 };
@@ -40,7 +40,6 @@ type ParallaxCarouselProps = {
   hoverLean?: number;
   showProgress?: boolean;
   className?: string;
-  eyebrow?: string;
 };
 
 const clamp = (value: number, min: number, max: number) =>
@@ -64,7 +63,6 @@ const ParallaxCarousel = forwardRef<
     hoverLean = 1,
     showProgress = true,
     className = "",
-    eyebrow = "Featured Events",
   },
   ref
 ) {
@@ -75,7 +73,7 @@ const ParallaxCarousel = forwardRef<
   const progressRef = useRef<HTMLDivElement>(null);
 
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
+  const layers = useRef<(HTMLSpanElement | null)[]>([]);
 
   const currentOffset = useRef(0);
   const targetOffset = useRef(0);
@@ -233,7 +231,7 @@ const ParallaxCarousel = forwardRef<
       track.style.transform =
         `translate3d(${-offset}px, 0, 0)`;
 
-      imagesRef.current.forEach((image, index) => {
+      layers.current.forEach((image, index) => {
         if (!image) return;
 
         // Distance of this card from the viewport centre.
@@ -253,7 +251,7 @@ const ParallaxCarousel = forwardRef<
           parallaxIntensity;
 
         image.style.transform =
-          `translate3d(${imageShift}px, 0, 0)`;
+          `translate3d(${imageShift * 0.23}px, 0, 0)`;
       });
 
       if (progressRef.current) {
@@ -472,7 +470,7 @@ const ParallaxCarousel = forwardRef<
         <div className="mb-8 w-full text-center">
           <p className="text-xs font-medium uppercase
                         tracking-[0.3em] text-neutral-400">
-            {eyebrow}
+            Pre Events
           </p>
         </div>
 
@@ -578,70 +576,8 @@ const ParallaxCarousel = forwardRef<
                   willChange: "transform",
                 }}
               >
-                {/* Parallax image layer */}
-                <img
-                  ref={(element) => {
-                    imagesRef.current[index] = element;
-                  }}
-                  src={event.image}
-                  alt={event.imageAlt || event.title}
-                  draggable={false}
-                  className="pointer-events-none absolute
-                             top-0 h-full max-w-none
-                             object-cover will-change-transform"
-                  style={{
-                    width: `${100 + parallaxIntensity * 200}%`,
-                    left: `${-parallaxIntensity * 100}%`,
-                  }}
-                />
-
-                {/* Dark gradient */}
-                <div
-                  className="pointer-events-none absolute
-                             inset-0 bg-gradient-to-t
-                             from-black/90 via-black/10
-                             to-transparent"
-                />
-
-                {/* Event category */}
-                <div className="pointer-events-none absolute
-                                left-5 top-5">
-                  <span className="rounded-full border
-                                   border-white/20 bg-black/20
-                                   px-4 py-2 text-xs text-white
-                                   backdrop-blur-md">
-                    {event.category}
-                  </span>
-                </div>
-
-                {/* Event content */}
-                <div className="pointer-events-none absolute
-                                inset-x-0 bottom-0 p-6">
-                  {event.date && (
-                    <p className="mb-2 text-xs uppercase
-                                  tracking-[0.2em] text-white/70">
-                      {event.date}
-                    </p>
-                  )}
-
-                  <h3 className="text-3xl font-semibold
-                                 tracking-tight text-white">
-                    {event.title}
-                  </h3>
-
-                  {event.location && (
-                    <p className="mt-2 text-sm text-white/70">
-                      {event.location}
-                    </p>
-                  )}
-
-                  {event.description && (
-                    <p className="mt-3 line-clamp-3 text-sm
-                                  leading-relaxed text-white/80">
-                      {event.description}
-                    </p>
-                  )}
-                </div>
+                <EventShader {...event} subtitle={[event.category, event.date].join(" · ")}
+                  layerRef={node => { layers.current[index] = node; }} />
               </div>
             ))}
           </div>
