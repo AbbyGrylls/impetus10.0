@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import NeonText from "./components/NeonText";
 
 type Sponsor = {
   name: string;
@@ -364,25 +363,11 @@ export default function SponsorsPage() {
               Department of Mechanical Engineering
             </p>
 
-            <h1 className="sp-neon-heading">Sponsors — Impetus 10.0</h1>
-            <div className="sp-neon-hero" aria-hidden="true">
-              <NeonText
-                text={"SPONSORS\nIMPETUS 10.0"}
-                fontFamily="Sacramento"
-                fontUrl="https://fonts.googleapis.com/css2?family=Sacramento&display=swap"
-                colors={["#10b981"]}
-                thickness={0.055}
-                letterSpacing={-0.09}
-                lineHeight={1.1}
-                scale={0.88}
-                glow={1}
-                grain={0.3}
-                flicker={0.25}
-                glass={false}
-                interactive
-                intro
-              />
-            </div>
+            <h1 className="hero-title">
+              SPONSORS 
+              <br />
+              <span className="hero-title-accent">IMPETUS 10.0</span>
+            </h1>
 
             <div className="hero-bottom">
               <p className="hero-description">
@@ -537,7 +522,7 @@ export default function SponsorsPage() {
           --sp-text: #f2f2eb;
           --sp-muted: #969696;
           --sp-border: #353535;
-          --sp-accent: #d4ff00;
+          --sp-accent: #808080;
 
           background: var(--sp-bg);
           color: var(--sp-text);
@@ -658,7 +643,7 @@ export default function SponsorsPage() {
           border-radius: 50%;
           background: var(--sp-accent);
           box-shadow: 0 0 12px
-            rgba(212, 255, 0, 0.5);
+            rgba(0, 255, 255, 0.42);
           flex-shrink: 0;
         }
 
@@ -693,37 +678,31 @@ export default function SponsorsPage() {
           margin-bottom: 22px;
         }
 
-        .sponsors-page .sp-neon-heading {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          padding: 0;
-          margin: -1px;
-          overflow: hidden;
-          clip-path: inset(50%);
-          white-space: nowrap;
-          border: 0;
-        }
-
-        .sponsors-page .sp-neon-hero {
-          position: relative;
-          width: 100%;
-          height: clamp(250px, 36vw, 500px);
-        }
-
-        .sponsors-page .sp-neon-hero .neon-text__plain {
+        .sponsors-page .hero-title {
+          font-family: inherit;
+          font-size: clamp(40px, 9vw, 128px);  
+          line-height: 0.92;
+          font-weight: 900;
+          letter-spacing: -0.065em;
           text-align: center;
-          font-size: clamp(2rem, 8vw, 7rem);
-          line-height: 1.15;
-          white-space: pre-wrap;
+          color: #ffffff;
+          margin: 0 0 36px;
         }
+        .sponsors-page .hero-title-accent {
+          color: var(--sp-accent);  
+        }
+
+      
 
         .hero-bottom {
           display: flex;
+          flex-direction: column;
           justify-content: space-between;
-          align-items: flex-end;
-          gap: 30px;
-          margin-top: 45px;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          width: 100%;
+          gap: 24px;
         }
 
         .hero-description {
@@ -732,6 +711,8 @@ export default function SponsorsPage() {
           line-height: 1.7;
           max-width: 500px;
           margin: 0;
+          text-align: center;
+          margin-inline: auto;
         }
 
         .primary-button,
@@ -746,14 +727,15 @@ export default function SponsorsPage() {
           font-weight: 800;
           text-transform: uppercase;
           background: var(--sp-accent);
-          color: #111 !important;
+          color: #ffffff
           transition:
             background 0.25s,
             transform 0.25s;
+          align-self: center;
         }
 
         .primary-button:hover {
-          background: #efffb0;
+          background: #606060;
           transform: translateY(-4px);
         }
 
