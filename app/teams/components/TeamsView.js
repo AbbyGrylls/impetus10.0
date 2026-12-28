@@ -1,247 +1,78 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { teamsData } from "../data/teamsData";
 import TeamNav from "./TeamNav";
-import TeamCard from "./TeamCard";
+import LiquidDrag from "./LiquidDrag";
 import styles from "./Teams.module.css";
 
-function isCoordinator(post) {
-  const normalized = post.trim().toLowerCase();
-  return normalized === "coordinator" || normalized === "joint coordinator";
+function getRoleRank(post) {
+  const normalized = (post || "").trim().toLowerCase();
+  if (normalized === "coordinator") return 0;
+  if (normalized === "joint coordinator") return 1;
+  if (normalized.includes("head") || normalized.includes("lead")) return 2;
+  return 3;
 }
 
-function isHeadOrLead(post) {
-  const normalized = post.trim().toLowerCase();
-  return (
-    !isCoordinator(post) &&
-    (normalized.includes("head") || normalized.includes("lead"))
-  );
+function getImageUrl(imgname) {
+  if (!imgname) return "";
+  if (typeof imgname === "string") return imgname;
+  return imgname.src || "";
 }
 
-function getTierGridClass(count) {
-  if (count <= 1) {
-    return "grid grid-cols-1 max-w-[276px] mx-auto gap-7";
+function normalizeExternalUrl(url) {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
   }
-  if (count === 2) {
-    return "grid grid-cols-1 sm:grid-cols-2 max-w-[590px] mx-auto gap-7";
-  }
-  return "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-4xl mx-auto gap-7";
+  return `https://${trimmed}`;
+}
+
+function normalizePhoneHref(phone) {
+  if (!phone) return null;
+  const cleaned = phone.trim().replace(/^=/, "+").replace(/\s+/g, "");
+  return cleaned ? `tel:${cleaned}` : null;
 }
 
 export default function TeamsView() {
   const teamsList = teamsData.teams;
-  const [activeIndex, setActiveIndex] = useState(0);
+  const liquidRef = useRef(null);
+  const [activeTeamIndex, setActiveTeamIndex] = useState(0);
 
-  const stageRef = useRef(null);
-  const trackRef = useRef(null);
-  const dispRef = useRef(null);
-  const turbRef = useRef(null);
-  const slideRefs = useRef([]);
+  const teamSlides = useMemo(() => {
+    return teamsList.map((team) => {
+      const orderedMembers = [...team.members]
+        .sort((a, b) => getRoleRank(a.post) - getRoleRank(b.post))
+        .map((member) => ({
+          ...member,
+          image: getImageUrl(member.imgname),
+        }));
 
-  const physicsRef = useRef({
-    currentX: 0,
-    targetX: 0,
-    velocity: 0,
-    isDragging: false,
-    moved: false,
-    startX: 0,
-    lastX: 0,
-    dragBaseX: 0,
-    stageWidth: 1,
-    activeIndex: 0,
-    rafId: null,
-  });
+      return {
+        slug: team.slug,
+        title: team.teamName,
+        color: "#f5f5f5",
+        members: orderedMembers,
+      };
+    });
+  }, [teamsList]);
 
-  const [isDraggingUI, setIsDraggingUI] = useState(false);
-
-  const measureAndSnap = useCallback((idx, instant = false) => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const width = stage.clientWidth || 1;
-    physicsRef.current.stageWidth = width;
-    physicsRef.current.targetX = -idx * width;
-    if (instant) {
-      physicsRef.current.currentX = -idx * width;
-      physicsRef.current.velocity = 0;
-    }
-  }, []);
-
-  useEffect(() => {
-    physicsRef.current.activeIndex = activeIndex;
-    measureAndSnap(activeIndex, false);
-  }, [activeIndex, measureAndSnap]);
-
-  useEffect(() => {
-    const physics = physicsRef.current;
-    measureAndSnap(physics.activeIndex, true);
-
-    const handleResize = () => {
-      measureAndSnap(physics.activeIndex, true);
-    };
-    window.addEventListener("resize", handleResize);
-
-    let time = 0;
-    const tick = () => {
-      time += 0.016;
-
-      if (!physics.isDragging) {
-        const force = (physics.targetX - physics.currentX) * 0.045;
-        physics.velocity = (physics.velocity + force) * 0.84;
-        physics.currentX += physics.velocity;
-
-        if (
-          Math.abs(physics.targetX - physics.currentX) < 0.25 &&
-          Math.abs(physics.velocity) < 0.1
-        ) {
-          physics.currentX = physics.targetX;
-          physics.velocity = 0;
-        }
-      }
-
-      const speed = Math.abs(physics.velocity);
-      const clampedVel = Math.max(-45, Math.min(45, physics.velocity));
-      const warpScale = Math.min(48, speed * 1.9);
-      const skewDeg = Math.max(-12, Math.min(12, -clampedVel * 0.32));
-      const rotateY = Math.max(-10, Math.min(10, clampedVel * 0.26));
-      const scaleY = 1 - Math.min(0.05, speed * 0.0018);
-
-      if (trackRef.current) {
-        trackRef.current.style.transform = `translate3d(${physics.currentX.toFixed(2)}px, 0, 0)`;
-      }
-
-      if (dispRef.current) {
-        dispRef.current.setAttribute("scale", warpScale.toFixed(2));
-      }
-
-      if (turbRef.current && warpScale > 0.5) {
-        const freqX = (0.012 + Math.min(0.02, speed * 0.0004)).toFixed(4);
-        const freqY = (0.03 + Math.sin(time * 4) * 0.005).toFixed(4);
-        turbRef.current.setAttribute("baseFrequency", `${freqX} ${freqY}`);
-      }
-
-      slideRefs.current.forEach((slideEl) => {
-        if (!slideEl) return;
-        slideEl.style.transform =
-          warpScale > 0.3
-            ? `perspective(1100px) rotateY(${rotateY.toFixed(2)}deg) skewX(${skewDeg.toFixed(
-                2
-              )}deg) scaleY(${scaleY.toFixed(3)})`
-            : "perspective(1100px) rotateY(0deg) skewX(0deg) scaleY(1)";
-      });
-
-      physics.rafId = requestAnimationFrame(tick);
-    };
-
-    physics.rafId = requestAnimationFrame(tick);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      if (physics.rafId) {
-        cancelAnimationFrame(physics.rafId);
-      }
-    };
-  }, [measureAndSnap]);
+  const activeSlide = teamSlides[activeTeamIndex] ?? teamSlides[0];
+  const activeMembers = activeSlide?.members ?? [];
 
   const handleSelectTeam = (nextIdx) => {
-    setActiveIndex(nextIdx);
+    if (nextIdx === activeTeamIndex) return;
+    setActiveTeamIndex(nextIdx);
+    liquidRef.current?.goTo(nextIdx);
   };
-
-  const handlePointerDown = (e) => {
-    if (e.target.closest("a, button")) return;
-    const p = physicsRef.current;
-    p.isDragging = true;
-    p.moved = false;
-    p.startX = e.clientX;
-    p.lastX = e.clientX;
-    p.dragBaseX = p.currentX;
-    p.velocity = 0;
-  };
-
-  const handlePointerMove = (e) => {
-    const p = physicsRef.current;
-    if (!p.isDragging) return;
-
-    const dx = e.clientX - p.startX;
-    if (!p.moved && Math.abs(dx) > 6) {
-      p.moved = true;
-      setIsDraggingUI(true);
-      try {
-        e.currentTarget.setPointerCapture(e.pointerId);
-      } catch {
-        // Ignore if pointer capture is unavailable
-      }
-    }
-
-    if (!p.moved) return;
-
-    const frameDx = e.clientX - p.lastX;
-    p.lastX = e.clientX;
-    p.velocity = frameDx * 1.15;
-
-    const maxOffset = 120;
-    const minOffset = -(teamsList.length - 1) * p.stageWidth - 120;
-    p.currentX = Math.max(minOffset, Math.min(maxOffset, p.dragBaseX + dx));
-  };
-
-  const handlePointerUp = () => {
-    const p = physicsRef.current;
-    if (!p.isDragging) return;
-
-    const wasMoved = p.moved;
-    p.isDragging = false;
-    p.moved = false;
-    setIsDraggingUI(false);
-
-    if (wasMoved) {
-      const projectedX = p.currentX + p.velocity * 6;
-      const rawIdx = Math.round(-projectedX / p.stageWidth);
-      const clampedIdx = Math.max(0, Math.min(teamsList.length - 1, rawIdx));
-      if (clampedIdx !== activeIndex) {
-        setActiveIndex(clampedIdx);
-      } else {
-        p.targetX = -clampedIdx * p.stageWidth;
-      }
-    }
-  };
-
-  const currentTeam = teamsList[activeIndex];
 
   return (
     <div
-      className={`${styles.pageFade} relative min-h-screen bg-[#050505] text-white overflow-x-hidden`}
+      className={`${styles.pageFade} relative min-h-screen bg-[#050505] text-white overflow-x-hidden flex flex-col`}
     >
-      {/* SVG Liquid Displacement Filter */}
-      <svg className="sr-only" aria-hidden="true">
-        <defs>
-          <filter
-            id="team-liquid-warp"
-            x="-10%"
-            y="-10%"
-            width="120%"
-            height="120%"
-          >
-            <feTurbulence
-              ref={turbRef}
-              type="fractalNoise"
-              baseFrequency="0.012 0.03"
-              numOctaves="2"
-              seed="5"
-              result="noise"
-            />
-            <feDisplacementMap
-              ref={dispRef}
-              in="SourceGraphic"
-              in2="noise"
-              scale="0"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      </svg>
-
-      {/* Moving IMPETUS X Background Holograms & Purple Flames */}
+      {/* Moving IMPETUS X Background Holograms & Glowing Purple Flames */}
       <div aria-hidden="true" className={styles.holoLayer}>
         <div className={styles.purpleFlameLeft} />
         <div className={styles.purpleFlameCenter} />
@@ -264,90 +95,152 @@ export default function TeamsView() {
       {/* Borderless Navbar + Team Selector + Mobile Hamburger */}
       <TeamNav
         teams={teamsList}
-        activeIndex={activeIndex}
+        activeIndex={activeTeamIndex}
         onSelect={handleSelectTeam}
       />
 
-      {/* Main Team Showcase with Liquid Drag */}
-      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-20 sm:pb-24">
-        <h1 className="sr-only">IMPETUS X Team — {currentTeam.teamName}</h1>
+      {/* Full-Viewport Seamless 9-Team LiquidDrag Stage */}
+      <main className="relative z-10 w-full h-screen min-h-[600px] overflow-hidden">
+        <h1 className="sr-only">
+          IMPETUS X Team — {activeSlide?.title}
+        </h1>
 
-        {/* Liquid Drag Carousel Viewport */}
-        <div
-          ref={stageRef}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onPointerLeave={handlePointerUp}
-          className={`w-full overflow-hidden touch-pan-y select-none py-2 ${
-            isDraggingUI ? "cursor-grabbing" : "cursor-grab"
-          }`}
-          style={{ filter: "url(#team-liquid-warp)" }}
-        >
-          <div ref={trackRef} className="flex items-start will-change-transform">
-            {teamsList.map((team, tIdx) => {
-              const coordinators = team.members.filter((m) =>
-                isCoordinator(m.post)
-              );
-              const leads = team.members.filter((m) => isHeadOrLead(m.post));
-              const executives = team.members.filter(
-                (m) => !isCoordinator(m.post) && !isHeadOrLead(m.post)
-              );
+        <div className="w-full h-full">
+          <LiquidDrag
+            ref={liquidRef}
+            items={teamSlides}
+            initialIndex={0}
+            duration={0.95}
+            dragSensitivity={1}
+            distortion={1}
+            dispersion={1}
+            shine={1}
+            titleSize={1}
+            imageSize={1}
+            rotateImages={false}
+            fontFamily="Space Grotesk, Helvetica Neue, Arial, sans-serif"
+            fontWeight={700}
+            maxDpr={2}
+            draggable
+            keyboard
+            showArrows
+            loop
+            ariaLabel="IMPETUS X teams carousel"
+            onIndexChange={setActiveTeamIndex}
+          />
+        </div>
+
+        {/* Active Team Members Contact Strip (Minimal, Floating, No Outer Box) */}
+        {activeMembers.length > 0 && (
+          <div className="fixed bottom-4 sm:bottom-6 left-0 right-0 z-30 px-4 sm:px-6 flex flex-wrap items-center justify-center gap-3 pointer-events-none">
+            {activeMembers.map((member, idx) => {
+              const instaUrl = normalizeExternalUrl(member.insta);
+              const linkedInUrl = normalizeExternalUrl(member.link);
+              const phoneHref = normalizePhoneHref(member.phone);
 
               return (
-                <section
-                  key={team.slug}
-                  ref={(el) => {
-                    slideRefs.current[tIdx] = el;
-                  }}
-                  aria-label={team.teamName}
-                  aria-hidden={tIdx !== activeIndex}
-                  className="w-full shrink-0 space-y-12 px-1 will-change-transform"
+                <div
+                  key={`${activeSlide.slug}-${member.name}-${idx}`}
+                  className="pointer-events-auto px-4 py-2 rounded-full bg-white/[0.06] backdrop-blur-md flex items-center gap-3 max-w-full"
                 >
-                  {coordinators.length > 0 && (
-                    <div className={getTierGridClass(coordinators.length)}>
-                      {coordinators.map((person, idx) => (
-                        <TeamCard
-                          key={`${team.slug}-coord-${person.name}-${idx}`}
-                          person={person}
-                          tier="coordinator"
-                          index={idx}
-                        />
-                      ))}
-                    </div>
-                  )}
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-white uppercase tracking-tight truncate">
+                      {member.name}
+                    </p>
+                    <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/55 truncate">
+                      {member.post}
+                    </p>
+                  </div>
 
-                  {leads.length > 0 && (
-                    <div className={getTierGridClass(leads.length)}>
-                      {leads.map((person, idx) => (
-                        <TeamCard
-                          key={`${team.slug}-lead-${person.name}-${idx}`}
-                          person={person}
-                          tier="lead"
-                          index={idx}
-                        />
-                      ))}
-                    </div>
-                  )}
+                  {(instaUrl || linkedInUrl || phoneHref) && (
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {instaUrl && (
+                        <a
+                          href={instaUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${member.name} Instagram`}
+                          className="w-7 h-7 rounded-full bg-white/[0.1] flex items-center justify-center text-white/85 hover:bg-white hover:text-black transition-all duration-200"
+                        >
+                          <svg
+                            width="13"
+                            height="13"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.75"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <rect
+                              width="20"
+                              height="20"
+                              x="2"
+                              y="2"
+                              rx="5"
+                              ry="5"
+                            />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                          </svg>
+                        </a>
+                      )}
 
-                  {executives.length > 0 && (
-                    <div className={getTierGridClass(executives.length)}>
-                      {executives.map((person, idx) => (
-                        <TeamCard
-                          key={`${team.slug}-exec-${person.name}-${idx}`}
-                          person={person}
-                          tier="executive"
-                          index={idx}
-                        />
-                      ))}
+                      {linkedInUrl && (
+                        <a
+                          href={linkedInUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${member.name} LinkedIn`}
+                          className="w-7 h-7 rounded-full bg-white/[0.1] flex items-center justify-center text-white/85 hover:bg-white hover:text-black transition-all duration-200"
+                        >
+                          <svg
+                            width="13"
+                            height="13"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.75"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect width="4" height="12" x="2" y="9" />
+                            <circle cx="4" cy="4" r="2" />
+                          </svg>
+                        </a>
+                      )}
+
+                      {phoneHref && (
+                        <a
+                          href={phoneHref}
+                          aria-label={`Call ${member.name}`}
+                          className="w-7 h-7 rounded-full bg-white/[0.1] flex items-center justify-center text-white/85 hover:bg-white hover:text-black transition-all duration-200"
+                        >
+                          <svg
+                            width="13"
+                            height="13"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.75"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                          </svg>
+                        </a>
+                      )}
                     </div>
                   )}
-                </section>
+                </div>
               );
             })}
           </div>
-        </div>
+        )}
       </main>
     </div>
   );
