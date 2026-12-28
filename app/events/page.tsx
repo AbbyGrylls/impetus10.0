@@ -4,19 +4,40 @@ import ParallaxCarousel, {
     type EventCard,
 } from "./components/ParallaxCarousel";
 
-import CircularCarousel from "./components/CircularCarousel";
+
 import ConcaveCarousel from "./components/ConcaveCarousel";
 
-// ============================================
-// EVENT IMAGES
-// ============================================
+const preevents = [
+    {
+        id: "BGMI",
+        title: "BGMI",
+        category: "Gaming",
+        date: "Day 01",
+        location: "Online",
+        description:
+            "Battle it out in the ultimate mobile gaming tournament.",
+    },
 
-const photo = (id: string) =>
-    `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=85`;
+    {
+        id: "ctc",
+        title: "Clutch the Clip",
+        category: "videography",
+        date: "Day 01",
+        location: "Online",
+        description:
+            "Capture the perfect shot in a short video challenge.",
+    },
 
-// ============================================
-// EVENT DATA
-// ============================================
+    {
+        id: "csgo",
+        title: "CSGO",
+        category: "Gaming",
+        date: "Day 01",
+        location: "Online",
+        description:
+            "Compete in a fast-paced first-person shooter tournament.",
+    },
+]
 
 const events = [
     {
@@ -27,7 +48,6 @@ const events = [
         location: "Main Arena",
         description:
             "Put your combat robot to the test in the arena.",
-        image: photo("1485827404703-89b55fcc595e"),
     },
 
     {
@@ -38,7 +58,6 @@ const events = [
         location: "Design Studio",
         description:
             "Turn a design brief into a precise 3D model.",
-        image: photo("1581091226825-a6a2a5aee158"),
     },
 
     {
@@ -49,7 +68,6 @@ const events = [
         location: "Innovation Hub",
         description:
             "Build a working prototype with your team before time runs out.",
-        image: photo("1518770660439-4636190af475"),
     },
 
     {
@@ -60,7 +78,6 @@ const events = [
         location: "",
         description:
             "Tune your robot to follow a winding track at speed.",
-        image: photo("1519389950473-47ba0277781c"),
     },
 
     {
@@ -71,7 +88,6 @@ const events = [
         location: "",
         description:
             "Design a bridge that balances strength and weight.",
-        image: photo("1501594907352-04cda38ebc29"),
     },
 ].map((event) => ({
     ...event,
@@ -83,7 +99,7 @@ const events = [
 // ============================================
 
 const cards = events.map((event) => ({
-    src: event.image,
+    id: event.id, description: event.description, location: event.location,
     alt: event.title,
     title: event.title,
     category: event.category,
@@ -103,77 +119,20 @@ export default function EventsPage() {
           HERO SECTION
       ======================================== */}
 
-            <header className="mx-auto max-w-6xl px-6 pt-20 sm:px-10">
-
-                <div
-                    className="flex justify-between border-b
-                     border-white/20 pb-5 font-mono
-                     text-xs uppercase tracking-widest"
-                >
-                    <span>Monochrome ’26</span>
-
-                    <a
-                        href="#schedule"
-                        className="text-lime-300"
-                    >
-                        Schedule ↓
-                    </a>
-                </div>
-
-                <h1
-                    className="my-10 text-[clamp(4rem,14vw,10rem)]
-                     font-semibold leading-none
-                     tracking-tighter"
-                >
-                    Events
-                    <span className="text-lime-300">.</span>
-                </h1>
-
-                <p
-                    className="mb-10 max-w-lg text-lg
-                     text-neutral-400"
-                >
-                    Three days of robot battles, rapid prototyping
-                    and engineering challenges.
-                </p>
-
-                {/* ========================================
-            CIRCULAR CAROUSEL
-        ======================================== */}
-
-                <CircularCarousel
-                    items={cards}
-                    speed={33}
-                    aspectRatio={0.5625}
-                    autoplay="spin"
-                    curve={0.86}
-                    cardWidth={220}
-                    gap={18}
-                    snap
-                    draggable
-                    wheel={false}
-                    pauseOnHover
-                    showControls
-                    showCaption
-                />
-
-            </header>
-
             {/* ========================================
           PINNED PARALLAX CAROUSEL
       ======================================== */}
-
-            <ParallaxCarousel
-                events={events}
-                imageWidth={360}
-                imageHeight={480}
-                gap={32}
-                parallaxIntensity={0.4}
-                lerp={0.08}
-                eyebrow="Featured events"
-                showProgress
-            />
-
+            <section className="w-full lg:w-2/3 center mx-auto">
+                <ParallaxCarousel
+                    events={preevents}
+                    imageWidth={320}
+                    imageHeight={400}
+                    gap={32}
+                    parallaxIntensity={0.4}
+                    lerp={0.08}
+                    showProgress
+                />
+            </section>
             {/* ========================================
           EVENT SCHEDULE
       ======================================== */}
@@ -186,11 +145,26 @@ export default function EventsPage() {
                     className="mb-8 text-5xl font-semibold
                      tracking-tight"
                 >
-                    Day2
+                    Day1
                 </h2>
             </section>
 
             <ConcaveCarousel items={cards} />
+
+            <section
+                id="schedule"
+                className="mx-auto max-w-6xl px-6 py-16 sm:px-10"
+            >
+                <h2
+                    className="mb-8 text-5xl font-semibold
+                     tracking-tight"
+                >
+                    Day2
+                </h2>
+                <ConcaveCarousel items={cards} />
+            </section>
+
+
         </main>
     );
 }
