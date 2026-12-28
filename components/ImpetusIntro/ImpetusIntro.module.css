@@ -98,15 +98,6 @@
 
 .black { background: #000; }
 
-.logo {
-  position: absolute;
-  top: max(12px, env(safe-area-inset-top));
-  left: 2rem; /* matches ml-8 */
-  width: 3.5rem; /* matches h-14 */
-  height: 3.5rem; /* matches w-14 */
-  visibility: hidden;
-  transform-origin: center center;
-}
 
 .badge {
   display: flex;

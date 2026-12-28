@@ -7,7 +7,6 @@ export default function Home() {
       <ImpetusIntro>
         <div> </div>
       </ImpetusIntro>
-      {/* the rest of your page */}
     </main>
   );
 }
