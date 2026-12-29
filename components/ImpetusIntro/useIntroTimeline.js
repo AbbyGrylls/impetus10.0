@@ -38,6 +38,7 @@ export default function useIntroTimeline(root, timeline) {
       const tl = gsap.timeline({
         paused: true,
         onComplete: () => {
+          zoom.p = 1; render(); // force the final state: X out, number hidden, paper zoomed
           if (!still) columns.forEach((a) => a.play());
           gsap.set(q("[data-skip]"), { display: "none" });
           try { sessionStorage.setItem(SEEN, "1"); } catch { }
@@ -45,10 +46,11 @@ export default function useIntroTimeline(root, timeline) {
       });
       const count = (n) => () => { num.textContent = `${n}.0`; };
 
-      // Fade the backdrop, glide the GIF badge into place, and reveal IMPETUS (no black/curtain wipe)
-      tl.to(q("[data-black]"), { autoAlpha: 0, duration: 0.45 }, 0)
-        .to(logo, { x: 0, y: 0, scale: 1, duration: 0.9, ease: "power3.inOut" }, 0)
-        .fromTo(q("[data-word]"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7 }, 0.2);
+      tl.to(q("[data-logo]"), { autoAlpha: 0, duration: 0.35 }, 0)
+        .to(q("[data-black]"), { autoAlpha: 0, duration: 0.45 }, 0.25)
+        .fromTo(q("[data-word]"),
+          { clipPath: "inset(0 100% 0 0)" },
+          { clipPath: "inset(0 0% 0 0)", duration: 0.5 }, 0.6);
       // Editions press in: slow at first, then faster, each at its own angle
       q("[data-page]").forEach((page, i) => {
         const [dx, dy] = OFFSET[i];
@@ -132,7 +134,7 @@ export default function useIntroTimeline(root, timeline) {
         }),
       ];
       Promise.all([
-        ...jobs.map((job) => job.catch(() => {})),
+        ...jobs.map((job) => job.catch(() => { })),
         new Promise((ok) => setTimeout(ok, 1100)),
       ]).then(() => {
         if (cancelled) return;
