@@ -1,6 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { Anton } from "next/font/google"
+
+const anton = Anton ({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-anton",
+  display: "swap",
+});
 
 type Sponsor = {
   name: string;
@@ -339,7 +347,7 @@ function SponsorCard({
 
 export default function SponsorsPage() {
   return (
-    <main className="sponsors-page">
+    <main className={`sponsors-page ${anton.variable}`}>
       {/* ================= HERO ================= */}
 
       <section className="sponsor-hero">
@@ -679,11 +687,11 @@ export default function SponsorsPage() {
         }
 
         .sponsors-page .hero-title {
-          font-family: inherit;
-          font-size: clamp(40px, 9vw, 128px);  
-          line-height: 0.92;
-          font-weight: 900;
-          letter-spacing: -0.065em;
+          font-family: var(--font-anton), sans-serif;
+          font-size: clamp(40px, 9vw, 128px);
+          line-height: 1.05;
+          font-weight: 400;
+          letter-spacing: -0.02em;
           text-align: center;
           color: #ffffff;
           margin: 0 0 36px;
@@ -806,10 +814,11 @@ export default function SponsorsPage() {
         }
 
         .section-heading h2 {
+          font-family: var(--font-anton), sans-serif;
           font-size: clamp(45px, 7vw, 100px);
-          line-height: 0.92;
-          font-weight: 900;
-          letter-spacing: -0.065em;
+          line-height: 1.05;
+          font-weight: 400;
+          letter-spacing: -0.02em;
           margin: 0;
         }
 
