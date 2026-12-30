@@ -359,17 +359,10 @@ export default function SponsorsPage() {
         </div>
 
         <div className="section-container hero-inner">
-          <div className="hero-meta">
-            <span className="status-dot" />
-            Partnership Opportunities
-            <span className="meta-divider" />
-            IIEST Shibpur
-          </div>
+         
 
           <div className="hero-copy">
-            <p className="hero-eyebrow">
-              Department of Mechanical Engineering
-            </p>
+           
 
             <h1 className="hero-title">
               SPONSORS 
@@ -396,16 +389,7 @@ export default function SponsorsPage() {
             </div>
           </div>
 
-          <div className="hero-footer">
-            <span>IMP / 010</span>
-
-            <a href="#why-partner">
-              Explore Partnerships
-              <span className="down-arrow">↓</span>
-            </a>
-
-            <span>EST. IIEST SHIBPUR</span>
-          </div>
+          
         </div>
       </section>
 
@@ -415,11 +399,7 @@ export default function SponsorsPage() {
         className="section-container content-section"
         id="why-partner"
       >
-        <div className="section-kicker">
-          <span>01</span>
-          <span className="kicker-line" />
-          THE OPPORTUNITY
-        </div>
+        
 
         <div className="section-heading">
           <h2>
@@ -443,7 +423,6 @@ export default function SponsorsPage() {
             >
               <div className="benefit-top">
                 <BenefitIcon type={benefit.icon} />
-                <span>/{benefit.number}</span>
               </div>
 
               <h3>{benefit.title}</h3>
@@ -463,11 +442,7 @@ export default function SponsorsPage() {
         className="section-container content-section legacy-section"
         id="past-sponsors"
       >
-        <div className="section-kicker">
-          <span>02</span>
-          <span className="kicker-line" />
-          THE LEGACY
-        </div>
+
 
         <div className="section-heading">
           <h2>
@@ -483,23 +458,7 @@ export default function SponsorsPage() {
           </p>
         </div>
 
-        <div className="gallery-toolbar">
-          <div className="gallery-count">
-            <span className="status-dot" />
-            {String(sponsors.length).padStart(2, "0")}
-            {" "}LEGACY PARTNERS
-          </div>
-
-          <span className="gallery-instruction">
-            <span className="desktop-instruction">
-              HOVER TO EXPLORE
-            </span>
-            <span className="mobile-instruction">
-              TAP TO EXPLORE
-            </span>
-            <ArrowIcon diagonal />
-          </span>
-        </div>
+       
 
         {/* Staggered gallery */}
         <div className="sponsors-grid">
@@ -512,11 +471,7 @@ export default function SponsorsPage() {
           ))}
         </div>
 
-        <div className="gallery-end">
-          <span>END OF ARCHIVE</span>
-          <div />
-          <span>IMPETUS / 10.0</span>
-        </div>
+      
       </section>
 
       
@@ -903,6 +858,9 @@ export default function SponsorsPage() {
 
         
         /* PAST SPONSORS GALLERY */
+        .legacy-section {
+          border-top: 1px solid var(--sp-border);
+        }
 
         .legacy-section {
           padding-bottom: 100px;
@@ -1430,6 +1388,126 @@ export default function SponsorsPage() {
             grid-template-columns: 1fr;
           }
         }
+        /* ================= PAST SPONSOR CARDS ================= */
+
+.sponsor-card .sponsor-content {
+  inset: 1px;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 90.5%,
+    65% 90.5%,
+    60% 94%,
+    55% 100%,
+    0 100%
+  );
+  border-radius: 2%;
+  background: #141414;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hide unnecessary card elements */
+
+.sponsor-card .sponsor-index,
+.sponsor-card .sponsor-arrow,
+.sponsor-card .sponsor-label {
+  display: none;
+}
+
+/* Sponsor logos */
+
+.sponsor-card .sponsor-logo {
+  width: 90%;
+  height: 150%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #141414;
+  transform: translateY(0);
+  filter: blur(0px);
+  opacity: 1;
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease;
+}
+
+.sponsor-card .sponsor-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Description overlay */
+
+.sponsor-card .sponsor-description {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3% 6% 10%;
+  background: rgba(10, 10, 10, 0.76);
+  color: #ffffff;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: none;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease;
+}
+
+.sponsor-description .description-category {
+  color: #dedede;
+}
+
+.sponsor-card .sponsor-description h3 {
+  color: #ffffff;
+}
+
+.sponsor-card .sponsor-description p {
+  color: #f5f5f5;
+}
+
+/* Keyboard focus and mobile tap */
+
+.sponsor-card:is(
+  :focus-visible,
+  .is-active
+) .sponsor-logo {
+  transform: translateY(-3px);
+  filter: blur(6px);
+  opacity: 1;
+}
+
+.sponsor-card:is(
+  :focus-visible,
+  .is-active
+) .sponsor-description {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Desktop hover effect */
+
+@media (hover: hover) {
+  .sponsor-card:hover .sponsor-logo {
+    transform: translateY(-3px);
+    filter: blur(6px);
+    opacity: 1;
+  }
+
+  .sponsor-card:hover .sponsor-description {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
 
         /* Accessibility */
 
