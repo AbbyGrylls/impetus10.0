@@ -1402,7 +1402,7 @@ export default function SponsorsPage() {
     0 100%
   );
   border-radius: 2%;
-  background: #141414;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1424,7 +1424,7 @@ export default function SponsorsPage() {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #141414;
+  color: #fff;
   transform: translateY(0);
   filter: blur(0px);
   opacity: 1;
@@ -1497,8 +1497,8 @@ export default function SponsorsPage() {
 
 @media (hover: hover) {
   .sponsor-card:hover .sponsor-logo {
-    transform: translateY(-3px);
-    filter: blur(6px);
+    transform: scale(1.05);
+    filter: blur(3px);
     opacity: 1;
   }
 
