@@ -1392,17 +1392,24 @@ export default function SponsorsPage() {
 
 .sponsor-card .sponsor-content {
   inset: 1px;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 90.5%,
-    65% 90.5%,
-    60% 94%,
-    55% 100%,
-    0 100%
+  clip-path: shape(
+    from 2% 0%,
+    hline to 98%,
+    curve to 100% 2% with 100% 0%,
+    vline to 88.75%,
+    curve to 98% 90.5% with 100% 90.5%,
+    hline to 66.5%,
+    curve to 60.25% 93.75% with 62.75% 90.5%,
+    line to 57.5% 97.25%,
+    curve to 52% 100% with 55.5% 100%,
+    hline to 2%,
+    curve to 0% 98% with 0% 100%,
+    vline to 2%,
+    curve to 2% 0% with 0% 0%,
+    close
   );
   border-radius: 2%;
-  background: #fff;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1497,7 +1504,7 @@ export default function SponsorsPage() {
 
 @media (hover: hover) {
   .sponsor-card:hover .sponsor-logo {
-    transform: scale(1.05);
+    transform: scale(1.2);
     filter: blur(3px);
     opacity: 1;
   }
@@ -1508,7 +1515,27 @@ export default function SponsorsPage() {
     transform: none;
   }
 }
+/* Inset black border for sponsor cards */
 
+.sponsor-card .sponsor-outline {
+  position: absolute;
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sponsor-card .sponsor-outline path,
+.sponsor-card:hover .sponsor-outline path,
+.sponsor-card:is(:focus-visible, .is-active)
+  .sponsor-outline path {
+  fill: none;
+  stroke: #000000;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
         /* Accessibility */
 
         @media (prefers-reduced-motion: reduce) {
