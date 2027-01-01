@@ -24,7 +24,7 @@ const LINKS = {
 };
 const SLIDES = ["cad", "deathrace", "heato", "scrap", "iam1", "impetus", "inaug", "iq", "valo"]
   .map((n) => `/highlights/${n}.webp`);
-const IMAGES = { tower: "/clock-tower.jpg", sme: "/sme-logo-white.png", iam: "/highlights/iampanel.webp" };
+const IMAGES = { tower: "/clock-tower.jpg", sme: "/logos/sme-white.webp", iam: "/highlights/iampanel.webp" };
 
 // Only pictures that really load are shown. Until then each tile keeps its drawing.
 function useLoaded(sources) {

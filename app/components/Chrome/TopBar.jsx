@@ -8,9 +8,7 @@ import s from "./Chrome.module.css";
 
 const gothic = League_Gothic({ subsets: ["latin"] });
 const sans = Inter({ subsets: ["latin"] });
-// Hidden until the files are in public/. Then use:
-// [["SME", "/sme-logo.png"], ["IIEST Shibpur", "/iiest-logo.png"]]
-const LOGOS = [];
+const LOGOS = [["IIEST Shibpur", "/logos/iiest.webp"], ["Society of Mechanical Engineers", "/logos/sme.webp"], ["IMPETUS", "/logos/impetus.webp"]];
 
 export default function TopBar() {
   const path = usePathname();
