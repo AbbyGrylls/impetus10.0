@@ -76,7 +76,7 @@ export default function ArchiveBackground({ veil = 0.12, className = "" }) {
       </div>
       <div className={styles.grain} />
       <div className={styles.flicker} />
-      <div className={styles.veil} style={{ opacity: veil }} />
+      <div data-veil className={styles.veil} style={{ opacity: veil }} />
     </div>
   );
 }
