@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import gsap from "gsap";
-import { editions } from "./editions";
+import { editions } from "./newspaperText";
 import { SPEED, THROW, FLIGHT, FROM, TILT, OFFSET, TENTH, TENTH_TILT, PUSH, PUSH_TIME, STRIKE, DETAILS, SEEN, LOGO } from "./timing";
 
 const LANDED = 0.9; // size of the tenth paper on the desk, before the camera moves in

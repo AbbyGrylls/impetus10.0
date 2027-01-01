@@ -1,13 +1,6 @@
-import { Old_Standard_TT } from "next/font/google";
-import { columns } from "./archiveContent";
-import styles from "./ArchiveBackground.module.css";
-
-const serif = Old_Standard_TT({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
+import { columns } from "./newspaperText";
+import { serif } from "./serifFont";
+import styles from "./Newspaper.module.css";
 
 // Seeded random: server and browser must draw identical specks and creases.
 function seeded(seed) {
@@ -44,9 +37,10 @@ function Copy({ blocks }) {
   );
 }
 
-export default function ArchiveBackground({ veil = 0.12, className = "" }) {
+// The moving newspaper behind the title. veil: how much it is faded, 0 to 1
+export default function Newspaper({ veil }) {
   return (
-    <div className={`${styles.root} ${serif.className} ${className}`} aria-hidden="true">
+    <div className={`${styles.root} ${serif.className}`} aria-hidden="true">
       <div className={styles.jitter}>
         <div className={styles.columns}>
           {columns.map((col, index) => (

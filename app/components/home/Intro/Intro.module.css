@@ -32,10 +32,20 @@
   93% { transform: translate(0.2px, -0.9px); }
 }
 
+/* The paper texture only jitters once everything has settled */
+.hero:not([data-done]) .screen { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
   .screen { animation: none; }
 }
 
+/* Dark desk with the logo on it */
+.desk { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0c0c0b; }
+.desk img { width: clamp(180px, 34svh, 340px); height: auto; }
+.bar { width: clamp(120px, 20svh, 200px); height: 2px; margin-top: 0.5rem; background: rgba(255, 255, 255, 0.16); }
+.bar span { display: block; height: 100%; background: #e8741c; transform: scaleX(0); transform-origin: left; }
+
+/* ---- Title card: everything is sized from --t, so the composition scales as one piece ---- */
 .front {
   position: relative;
   visibility: hidden;
@@ -51,6 +61,8 @@
 /* The tenth paper's nameplate, like the other editions. It clears as the camera moves in */
 .band { position: absolute; left: 0; right: 0; box-sizing: border-box; border-block: max(3px, 0.03em) double #151514; background: #efeeea; font-size: var(--t); }
 
+.lockup { position: relative; z-index: 0; width: max-content; font-size: var(--t); }
+
 /* Calm paper directly behind the title card, same strength on every side */
 .patch {
   position: absolute;
@@ -64,7 +76,7 @@
 .title {
   position: relative;
   margin: 0;
-  font-size: 1em; /* set by --t on .lockup */
+  font-size: 1em;
   font-weight: 400;
   line-height: 1.1;
   white-space: nowrap;
@@ -99,18 +111,7 @@
 
 .after { position: relative; opacity: 0; visibility: hidden; text-align: center; }
 
-/* Dark desk with the logo on it */
-.desk { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0c0c0b; }
-.desk img { width: clamp(180px, 34svh, 340px); height: auto; }
-.bar { width: clamp(120px, 20svh, 200px); height: 2px; margin-top: 0.5rem; background: rgba(255, 255, 255, 0.16); }
-.bar span { display: block; height: 100%; background: #e8741c; transform: scaleX(0); transform-origin: left; }
-
-
-/* The paper texture only jitters once everything has settled */
-.hero:not([data-done]) .screen { animation-play-state: paused; }
-
-/* ---- Title card: everything is sized from --t, so the composition scales as one piece ---- */
-.lockup { position: relative; z-index: 0; width: max-content; font-size: var(--t); }
+/* Sponsor, countdown and dates */
 .meta { margin: 0; font-size: max(0.145em, 1.2rem); line-height: 1; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
 .meta small { display: block; margin-bottom: 0.45em; color: #a4520f; font: 600 max(0.42em, 0.62rem) / 1 Inter, system-ui, sans-serif; letter-spacing: 0.16em; }
 .after.sponsor { padding-left: 0.2em; text-align: left; }

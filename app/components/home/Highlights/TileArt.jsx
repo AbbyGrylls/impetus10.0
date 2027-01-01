@@ -1,5 +1,5 @@
 // Line drawings for the tiles, used until a photo is available
-import s from "./BentoStory.module.css";
+import s from "./Highlights.module.css";
 
 const at = (r, a) => `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
 

@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { League_Gothic } from "next/font/google";
-import { FEST_START, FEST_DAYS } from "./festData";
+import { gothic } from "../../shared/fonts";
+import { FEST_START, FEST_DAYS } from "../../shared/siteData";
 import s from "./Countdown.module.css";
 
-const gothic = League_Gothic({ subsets: ["latin"] });
 const DAY = 86400000;
 const OPENED = Date.now();
 const PREVIEW = { soon: 10 * DAY, live: -DAY, over: -10 * DAY }; // testing: ?fest=live

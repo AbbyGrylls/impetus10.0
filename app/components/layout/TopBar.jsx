@@ -2,12 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { League_Gothic, Inter } from "next/font/google";
+import { gothic, sans } from "../shared/fonts";
 import useIntroDone from "./useIntroDone";
-import s from "./Chrome.module.css";
+import s from "./TopBar.module.css";
 
-const gothic = League_Gothic({ subsets: ["latin"] });
-const sans = Inter({ subsets: ["latin"] });
 const LOGOS = [["IIEST Shibpur", "/logos/iiest.webp"], ["Society of Mechanical Engineers", "/logos/sme.webp"], ["IMPETUS", "/logos/impetus.webp"]];
 
 export default function TopBar() {

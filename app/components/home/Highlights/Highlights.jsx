@@ -3,13 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { League_Gothic, Inter } from "next/font/google";
 import { ArrowUpRight } from "lucide-react";
+import { gothic, sans } from "../../shared/fonts";
 import { GearTrain, ClockFace, Overlap } from "./TileArt";
-import s from "./BentoStory.module.css";
+import s from "./Highlights.module.css";
 
-const gothic = League_Gothic({ subsets: ["latin"] });
-const sans = Inter({ subsets: ["latin"] });
 const out = { target: "_blank", rel: "noreferrer" };
 
 // Pages that exist on the 9.0 site. Aftermovie has no real link yet: paste it here.
@@ -78,7 +76,8 @@ const More = ({ href, children }) => (
   <a className={s.more} href={href} {...out}><span>{children}</span><i><ArrowUpRight size={18} aria-hidden="true" /></i></a>
 );
 
-export default function BentoStory({ hero }) {
+// "Momentum in motion". It slides up over the hero, so it holds the hero too.
+export default function Highlights({ hero }) {
   const root = useRef(null);
   const slides = useLoaded(SLIDES);
   const photos = useLoaded(Object.values(IMAGES));
