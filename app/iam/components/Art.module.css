@@ -1,4 +1,0 @@
-.art { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.axis { stroke-width: 1; stroke-dasharray: 14 5 3 5; opacity: 0.4; }
-.dot { fill: var(--accent); stroke: none; }
-.sweep { stroke: var(--accent); stroke-width: 15; }
