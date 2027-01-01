@@ -1,10 +1,37 @@
-.stats { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2.5rem clamp(2rem, 5vw, 5rem); }
-.stats dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
-.stats dl div { display: flex; flex-direction: column-reverse; }
-.stats dt { margin-top: 0.8rem; font-size: 0.92rem; font-weight: 600; line-height: 1; }
-.stats dd { margin: 0; font-size: clamp(4.5rem, 9vw, 8rem); line-height: 0.85; }
+.grid { --pad: clamp(1.3rem, 2.2vw, 1.9rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(240px, auto); gap: var(--gap); }
+.grid p { margin: 0; }
+.grid b { display: block; margin-bottom: 0.5rem; font-size: clamp(4.4rem, 7vw, 6.4rem); font-weight: 400; line-height: 0.85; text-transform: uppercase; }
 
-/* The countdown scales with this font size. The min-height holds its place until it starts */
-.countdown { display: flex; flex-direction: column; justify-content: center; min-height: 148px; padding: 1.5rem clamp(1.2rem, 2.2vw, 2rem); border-radius: 20px; background: #dcdad2; font-size: clamp(7.4rem, 14vw, 12.5rem); }
+.hours { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: var(--pad); font-size: 0.95rem; }
+.dial { width: min(100%, 260px); margin: 0 auto; }
 
-@media (max-width: 1000px) { .stats { grid-template-columns: minmax(0, 1fr); } }
+.aim { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem clamp(1.5rem, 3.4vw, 3.4rem); padding: var(--pad); }
+.aim > div { display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; }
+.aim h2 { margin: 0; font-size: clamp(3.4rem, 6.6vw, 6rem); font-weight: 400; line-height: 0.88; text-transform: uppercase; text-wrap: balance; }
+.aim p { font-size: 1.05rem; font-weight: 500; line-height: 1.5; }
+.aim dl { display: grid; margin: 0; }
+.aim dl div { padding: 1rem 0; border-top: 1px solid rgba(20, 20, 19, 0.4); }
+.aim dl div:first-child { padding-top: 0; border-top: 0; }
+.aim dl div:last-child { padding-bottom: 0; }
+.aim dt { font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1; text-transform: uppercase; }
+.aim dd { margin: 0.4rem 0 0; font-size: 0.95rem; line-height: 1.5; }
+
+.fact { display: flex; align-items: flex-end; padding: var(--pad); font-size: 0.95rem; font-weight: 600; }
+.art { position: absolute; top: var(--pad); right: var(--pad); width: min(44%, 190px); max-height: 58%; }
+.fact:nth-child(3) .art { width: 36%; }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+  .aim { order: -1; }
+  .hours { grid-column: span 2; flex-direction: row-reverse; align-items: flex-end; }
+  .dial { width: 44%; max-width: 240px; margin: 0; }
+  .fact { min-height: 210px; }
+  .fact:nth-child(3) { grid-column: span 2; }
+}
+@media (max-width: 767px) {
+  .aim { grid-template-columns: minmax(0, 1fr); }
+  .hours b { font-size: 3.6rem; }
+  .fact { min-height: 190px; }
+  .art { max-height: 76px; width: 60%; }
+  .fact:nth-child(3) .art { width: 42%; max-height: 110px; }
+}

@@ -1,10 +1,23 @@
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.2rem) clamp(14px, 2vw, 28px); margin: 0; padding: 0; list-style: none; }
-.photo { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 20px; background: #dcdad2; color: #bdbab0; }
-.photo img { object-fit: cover; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.grid li:hover .photo img { transform: scale(1.04); }
-.photo svg { display: block; width: 100%; height: 100%; fill: currentColor; }
-.grid h3 { margin: 1.1rem 0 0; font-size: 1.12rem; font-weight: 600; line-height: 1.3; }
-.grid p { margin: 0.25rem 0 0; color: #55534c; font-size: 0.88rem; line-height: 1.45; }
+.wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+.head { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding-right: 1rem; }
+.wall[data-right="true"] .head { grid-column: 4 / 6; grid-row: 1; padding: 0 0 0 1rem; }
+.head h2 { font-size: clamp(4rem, 9vw, 8.4rem); line-height: 0.86; }
+.head p { margin: 0; max-width: 24em; font-size: 1rem; line-height: 1.5; }
 
-@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .photo { border-radius: 14px; } }
-@media (prefers-reduced-motion: reduce) { .photo img { transition: none; } }
+.card { display: flex; align-items: flex-end; aspect-ratio: 4 / 5; }
+.card img { object-fit: cover; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.card:hover img { transform: scale(1.05); }
+.bust { position: absolute; left: 10%; bottom: 27%; width: 80%; height: 64%; overflow: hidden; opacity: 0.8; }
+.info { position: relative; z-index: 1; width: 100%; padding: clamp(0.9rem, 1.3vw, 1.2rem); }
+.info h3 { margin: 0; padding-top: 0.8rem; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); font-size: clamp(1.45rem, 2vw, 1.8rem); font-weight: 400; line-height: 1; text-transform: uppercase; }
+.info p { margin: 0.45rem 0 0; font-size: 0.82rem; line-height: 1.4; }
+.pictured::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(8, 8, 7, 0.9)); }
+.pictured .info h3 { border-top: 0; }
+
+/* Four, then two across: the title takes a row of its own */
+@media (max-width: 1000px) {
+  .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .head, .wall[data-right="true"] .head { grid-column: 1 / -1; padding: 0; justify-content: flex-start; gap: 0.8rem; }
+}
+@media (max-width: 767px) { .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .card img { transition: none; } }

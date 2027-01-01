@@ -1,20 +1,38 @@
 /* Same paper, ink, orange and edges as the home page */
-.root { background: #0c0c0b; color: #141413; }
+.root { --ink: #141413; --paper: #ecebe6; --accent: #e8741c; background: #0c0c0b; color: var(--ink); }
 .sheet {
   --edge: max(76px, calc((100vw - 1320px) / 2)); /* 76px keeps the page clear of the side navbar */
+  --gap: 14px;
   position: relative;
   z-index: 1;
   overflow: clip;
-  padding: clamp(3rem, 7vw, 5rem) var(--edge) clamp(3.5rem, 8vw, 6.5rem);
+  padding: clamp(2rem, 5vw, 3.2rem) var(--edge) 0;
   border-radius: 28px 28px 0 0;
-  background: #ecebe6;
+  background: var(--paper);
   box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.45);
 }
+.section { margin-top: clamp(4rem, 7.5vw, 6.5rem); scroll-margin-top: 2rem; }
+.past { margin: clamp(4rem, 7.5vw, 6.5rem) calc(-1 * var(--edge)) 0; padding: clamp(3rem, 6vw, 5rem) var(--edge); background: #0c0c0b; color: var(--paper); }
+.past > section:first-child { margin-top: 0; }
 
-.section { margin-top: clamp(4rem, 9vw, 7.5rem); scroll-margin-top: 2.5rem; }
-.header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.8rem 2rem; margin-bottom: clamp(1.5rem, 3vw, 2.4rem); }
-.header h2 { margin: 0; font-size: clamp(3rem, 6.4vw, 5.6rem); font-weight: 400; line-height: 0.9; text-transform: uppercase; text-wrap: balance; }
-.header h2 i { color: #c2560c; font-style: normal; }
-.header p { margin: 0 0 0.3rem; font-size: 1rem; line-height: 1.5; }
+.header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.8rem 2rem; margin-bottom: clamp(1.2rem, 2.4vw, 2rem); }
+.header h2, .title { margin: 0; font-size: clamp(3rem, 6.6vw, 6rem); font-weight: 400; line-height: 0.9; text-transform: uppercase; text-wrap: balance; }
+.header h2 i, .title i { color: #c2560c; font-style: normal; }
+.past i { color: var(--accent); }
 
-@media (max-width: 767px) { .sheet { --edge: 16px; padding-top: 76px; } } /* clears the menu button */
+/* Tiles: the same three tones as the home page */
+.tile { position: relative; overflow: hidden; border-radius: 20px; }
+.ink { background: var(--ink); color: #fff; }
+.light { background: #dcdad2; color: var(--ink); }
+.orange { background: var(--accent); color: var(--ink); }
+.past .ink { background: #1f1f1d; }
+
+/* Tiles rise into place as they come into view */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 44px; } }
+
+@media (max-width: 767px) { .sheet { --edge: 16px; --gap: 12px; padding-top: 76px; } } /* clears the menu button */
