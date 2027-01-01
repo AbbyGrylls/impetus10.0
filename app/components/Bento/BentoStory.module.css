@@ -1,0 +1,98 @@
+.root { --ink: #141413; --paper: #ecebe6; --accent: #e8741c; background: #0c0c0b; color: var(--ink); }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.hero { height: 100%; overflow: hidden; transform-origin: 50% 40%; }
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2svh;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100svh;
+  padding: 3svh max(3vw, calc((100vw - 1320px) / 2));
+  border-radius: 28px 28px 0 0;
+  background: var(--paper);
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 2rem; }
+.header h2 { margin: 0; font-size: clamp(2.4rem, 7svh, 5rem); font-weight: 400; line-height: 0.95; text-transform: uppercase; }
+.header i { color: var(--accent); font-style: normal; }
+.header dl { display: flex; gap: 1.8rem; margin: 0; }
+.header dt { font-size: clamp(1.6rem, 4svh, 2.6rem); line-height: 1; }
+.header dd { margin: 0; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; }
+
+.grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "banner banner banner tower" "banner banner banner tower" "sme iam collab collab";
+}
+.banner { grid-area: banner; }
+.tower { grid-area: tower; }
+.sme { grid-area: sme; }
+.iam { grid-area: iam; }
+.collab { grid-area: collab; }
+
+/* Entrance uses opacity and translate only, so it stays smooth */
+.tile { position: relative; overflow: hidden; border-radius: 22px; background: var(--ink); color: #fff; opacity: 0; translate: 0 36px; transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tile[data-in] { opacity: 1; translate: 0 0; }
+.tile:nth-child(2) { transition-delay: 0.08s; }
+.tile:nth-child(3) { transition-delay: 0.16s; }
+.tile:nth-child(4) { transition-delay: 0.24s; }
+.tile:nth-child(5) { transition-delay: 0.32s; }
+
+.photo { position: absolute; inset: 0; background: center / cover; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 1s ease; }
+.tile:hover .photo, .tile:focus-within .photo { transform: scale(1.07); }
+.shown { opacity: 1; }
+.hidden { opacity: 0; }
+.logo { inset: 10% 20% 38%; background-size: contain; background-repeat: no-repeat; }
+.banner::after, .tower::after, .iam::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(8, 8, 7, 0.9)); pointer-events: none; }
+
+.info { position: absolute; inset: auto 0 0; z-index: 1; padding: clamp(0.8rem, 1.6vw, 1.5rem); }
+.info h3 { margin: 0; font-size: clamp(0.95rem, 1.5vw, 1.4rem); line-height: 1.2; letter-spacing: -0.01em; }
+.info .big { font-size: clamp(2.8rem, 10svh, 7rem); font-weight: 400; line-height: 0.95; letter-spacing: 0; }
+.info p { margin: 0.4rem 0; max-width: 34em; font-size: clamp(0.7rem, 0.9vw, 0.88rem); line-height: 1.5; opacity: 0.82; }
+.info .tag { margin: 0 0 0.3rem; color: var(--accent); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 1; }
+.more { display: inline-block; margin-top: 0.6rem; color: inherit; font-size: 0.78rem; font-weight: 600; text-decoration: none; }
+.more::before { content: ""; position: absolute; inset: 0; }
+.more span { color: var(--accent); }
+
+.bars { position: absolute; z-index: 2; top: 0.9rem; left: 1rem; right: 1rem; display: flex; gap: 5px; }
+.bars button { flex: 1; height: 3px; padding: 0; border: 0; border-radius: 2px; background: rgba(255, 255, 255, 0.35); cursor: pointer; }
+.bars button[aria-current="true"] { background: #fff; }
+.watch { position: absolute; z-index: 2; right: 1.2rem; top: 2rem; padding: 0.6rem 1rem; border-radius: 999px; background: #fff; color: var(--ink); font-size: 0.78rem; font-weight: 700; text-decoration: none; }
+
+.collab { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 0.3rem; padding: clamp(0.9rem, 1.8vw, 1.6rem); background: radial-gradient(circle at 100% 0, #ffb45c, transparent 55%), var(--accent); color: var(--ink); text-decoration: none; }
+.collab::before { content: ""; position: absolute; inset: 8px; border: 2px dashed rgba(20, 20, 19, 0.45); border-radius: 16px; pointer-events: none; }
+.collab p { margin: 0; font-size: clamp(0.65rem, 1.6svh, 0.85rem); }
+.collab .invite { font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+.collab span { font-size: clamp(1.5rem, 4.6svh, 3rem); line-height: 1; text-transform: uppercase; }
+.collab b { padding: 0.55rem 1.1rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.8rem; transition: translate 0.25s ease; }
+.collab:hover b, .collab:focus-visible b { translate: 6px 0; }
+.tile:focus-visible, .more:focus-visible::before { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+@media (max-width: 800px) {
+  .sheet { padding: 2svh 3vw; }
+  .header dl { gap: 1.2rem; }
+  .grid {
+    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)) auto;
+    grid-template-areas: "banner banner" "tower sme" "tower iam" "collab collab";
+  }
+  .tile { border-radius: 16px; }
+  .tower .info p:not(.tag), .iam .tag { display: none; }
+  .logo { inset: 8% 20% 48%; }
+  .collab .perks { display: none; }
+  .collab span { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile { opacity: 1; translate: 0 0; transition: none; }
+}

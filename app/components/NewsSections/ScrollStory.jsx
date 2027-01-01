@@ -2,25 +2,28 @@
 
 import { useRef } from "react";
 import { League_Gothic, Old_Standard_TT } from "next/font/google";
+import PaperBackdrop from "../ImpetusIntro/PaperBackdrop";
 import { about, institute, department, aftermovie, footer } from "./content";
-import { Flip, Gear, Ticker } from "./Pieces";
+import { Flip, Gear } from "./Pieces";
 import useStoryMotion from "./useStoryMotion";
 import s from "./NewsSections.module.css";
 
 const gothic = League_Gothic({ subsets: ["latin"] });
 const serif = Old_Standard_TT({ subsets: ["latin"], weight: ["400", "700"] });
 const external = { target: "_blank", rel: "noreferrer" };
+const bg = (url) => ({ backgroundImage: `url(${url})` });
+
+const Head = ({ kicker, title }) => (
+  <header>
+    <p className={s.kicker}>{kicker}</p>
+    <Flip text={title} className={gothic.className} />
+  </header>
+);
+const Text = ({ items }) => items.map((t) => <p key={t}>{t}</p>);
 
 export default function ScrollStory({ hero }) {
   const root = useRef(null);
   useStoryMotion(root);
-
-  const youtubeUrl = aftermovie.youtubeId
-    ? `https://www.youtube.com/watch?v=${aftermovie.youtubeId}`
-    : "";
-  const posterUrl = aftermovie.youtubeId
-    ? `https://i.ytimg.com/vi/${aftermovie.youtubeId}/hqdefault.jpg`
-    : "";
 
   return (
     <div ref={root} className={`${s.story} ${serif.className}`}>
@@ -28,142 +31,70 @@ export default function ScrollStory({ hero }) {
         <div className={s.stage}>{hero}</div>
       </div>
 
-      <Ticker text="IMPETUS X" className={`${s.dark} ${gothic.className}`} />
-
-      {/* Section 1: About IMPETUS */}
-      <section className={s.scene}>
-        <Gear className={s.gearA} />
-        <Gear className={s.gearB} turn={-1.5} />
-        <div className={s.inner}>
-          <p className={s.kicker}>{about.kicker}</p>
-          <Flip text={about.title} className={gothic.className} />
+      <section data-fit className={s.screen}>
+        <PaperBackdrop />
+        <Gear className={s.gear} />
+        <div className={s.body}>
+          <Head kicker={about.kicker} title={about.title} />
           <p className={s.lead}>{about.lead}</p>
-          <div className={s.clips}>
-            {about.paragraphs.map((t, i) => (
-              <article key={t} data-clip className={s.clip}>
-                <b className={gothic.className}>
-                  {["Build", "Compete", "Edition X"][i % 3]}
-                </b>
-                <p>{t}</p>
-              </article>
+          <div className={s.twoText}><Text items={about.paragraphs} /></div>
+          <div className={s.prints}>
+            {about.photos.map((src) => (
+              <div key={src} data-clip className={s.print} style={bg(src)} role="img" aria-label={about.caption} />
             ))}
           </div>
+          <p className={s.caption}>{about.caption}</p>
         </div>
       </section>
 
-      <Ticker
-        text="DESIGN · BUILD · TEST"
-        direction={-1}
-        className={`${s.light} ${gothic.className}`}
-      />
-
-      {/* Section 2: Institute (narrow/shorter left) + Department & SME (broader/taller right) */}
-      <section className={s.scene}>
-        <div className={s.inner}>
-          <div className={s.boards}>
-            <div data-door="1">
-              <article data-tilt className={s.board}>
-                <Flip text={institute.title} className={gothic.className} />
-                <figure className={s.tower}>
-                  <div
-                    className={s.towerPhoto}
-                    style={{ backgroundImage: `url(${institute.image})` }}
-                    role="img"
-                    aria-label={institute.caption}
-                  />
-                  <svg viewBox="0 0 100 100" aria-hidden="true">
-                    <circle cx="50" cy="50" r="46" />
-                    <path data-hand="1" d="M50 50V24" />
-                    <path data-hand="6" d="M50 50V12" />
-                  </svg>
-                  <figcaption>{institute.caption}</figcaption>
-                </figure>
-                {institute.paragraphs.map((t) => (
-                  <p key={t}>{t}</p>
-                ))}
-                <a className={s.button} href={institute.link} {...external}>
-                  {institute.cta} →
-                </a>
-                <div className={s.stamp}>{institute.badge}</div>
-              </article>
-            </div>
-
-            <div data-door="-1">
-              <article data-tilt className={s.board}>
-                <Flip text={department.title} className={gothic.className} />
-                {department.paragraphs.map((t) => (
-                  <p key={t}>{t}</p>
-                ))}
-                <div className={s.deptMeta}>
-                  <div
-                    data-coin
-                    className={s.coin}
-                    style={{ backgroundImage: `url(${department.logo})` }}
-                    role="img"
-                    aria-label="SME logo"
-                  />
-                  <div>
-                    <p>{department.society}</p>
-                    <a className={s.button} href={department.href}>
-                      {department.cta} →
-                    </a>
-                  </div>
-                </div>
-                <div className={s.stamp}>{department.badge}</div>
-              </article>
-            </div>
+      <div className={s.duo}>
+        <section data-fit className={s.screen}>
+          <PaperBackdrop />
+          <div data-door="1" className={s.body}>
+            <Head kicker={institute.kicker} title={institute.title} />
+            <div className={s.picture} style={bg(institute.image)} role="img" aria-label="IIEST Shibpur clock tower" />
+            <Text items={institute.paragraphs} />
+            <a className={s.button} href={institute.link} {...external}>Visit the college website →</a>
           </div>
-        </div>
-      </section>
+        </section>
+        <section data-fit className={s.screen}>
+          <PaperBackdrop />
+          <div data-door="-1" className={s.body}>
+            <Head kicker={department.kicker} title={department.title} />
+            <ol className={s.years}>
+              {[["1921", "Diploma"], ["1930", "Undergraduate"], ["1954", "Postgraduate"]].map(([y, label]) => (
+                <li key={y}><b className={gothic.className}>{y}</b>{label}</li>
+              ))}
+            </ol>
+            <Text items={department.paragraphs} />
+            <div data-coin className={s.seal} style={bg(department.logo)} role="img" aria-label="SME logo" />
+            <p className={s.motto}>{department.motto}</p>
+          </div>
+        </section>
+      </div>
 
-      {/* Section 3: IMPETUS 9.0 Aftermovie + Footer */}
-      <section data-theatre className={`${s.scene} ${s.theatre}`}>
-        <Gear className={s.gearA} turn={2} />
-        <Gear className={s.gearB} turn={-2} />
-        <div className={s.inner}>
-          <Flip text={aftermovie.title} className={gothic.className} />
+      <section data-fit className={`${s.screen} ${s.theatre}`}>
+        <Gear className={s.gear} turn={-1} />
+        <div className={s.body}>
+          <Head kicker="★ Now showing ★" title={aftermovie.title} />
           <p className={s.lead}>{aftermovie.text}</p>
-          <div data-screen className={s.screenWrap}>
-            {youtubeUrl ? (
-              <a
-                className={s.video}
-                href={youtubeUrl}
-                style={{ backgroundImage: `url(${posterUrl})` }}
-                {...external}
-              >
+          <div data-screen>
+            {aftermovie.youtubeId ? (
+              <a className={s.video} href={`https://www.youtube.com/watch?v=${aftermovie.youtubeId}`}
+                style={bg(`https://i.ytimg.com/vi/${aftermovie.youtubeId}/hqdefault.jpg`)} {...external}>
                 <span>▶ Watch on YouTube</span>
               </a>
             ) : (
-              <p className={s.video}>
-                <span>Aftermovie link coming soon</span>
-              </p>
+              <p className={s.video}>Aftermovie coming soon</p>
             )}
           </div>
+          <footer className={s.footer}>
+            <p className={`${s.brand} ${gothic.className}`}>IMPETUS X</p>
+            <p>{footer.line}</p>
+            <nav>{footer.links.map((l) => <a key={l.href} href={l.href} {...external}>{l.label}</a>)}</nav>
+          </footer>
         </div>
       </section>
-
-      <Ticker
-        text="SEE YOU AT IMPETUS X"
-        className={`${s.dark} ${gothic.className}`}
-      />
-
-      <footer className={s.footer}>
-        <Flip text="IMPETUS X" className={gothic.className} />
-        <p>{footer.line}</p>
-        <nav>
-          {footer.links.map((l) =>
-            l.href.startsWith("http") ? (
-              <a key={l.href} href={l.href} {...external}>
-                {l.label}
-              </a>
-            ) : (
-              <a key={l.href} href={l.href}>
-                {l.label}
-              </a>
-            )
-          )}
-        </nav>
-      </footer>
     </div>
   );
 }

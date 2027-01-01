@@ -1,51 +1,50 @@
+// Taken from theimpetus.site. Edit words, links and images here.
 export const about = {
-  kicker: "The Tenth Edition • Annual Technical Fest",
-  title: "About IMPETUS",
-  lead: "IMPETUS is the annual technical fest organised by the Department of Mechanical Engineering, IIEST Shibpur—arriving at its tenth edition.",
+  kicker: "An initiative of the Society of Mechanical Engineers",
+  title: "About Impetus",
+  lead: "Theoretical knowledge finds its true value only when combined with skill and real-world experience.",
   paragraphs: [
-    "It serves as a common platform where experts from industry and academia converge, pairing technical competitions, workshops, and showcases with hands-on engineering.",
-    "Every participant leaves with sharpened skills, meaningful exposure, and a distinct professional edge—bridging classroom fundamentals and real-world systems.",
-    "IMPETUS X builds on nine editions and student-led momentum, keeping the focus on design, build, test, and shared craft.",
+    "IMPETUS bridges the gap between industry and academia by bringing real-world engineering exposure to the students of IIEST, Shibpur. It is organised annually by the Society of Mechanical Engineers (SME) on behalf of the Department of Mechanical Engineering.",
+    "Experts from industry and academia converge on one platform, and students learn from both through carefully designed technical events. Every participant leaves with enhanced skills, meaningful exposure and a distinct professional edge.",
   ],
+  photos: ["/highlights/cad.webp", "/highlights/inaug.webp", "/highlights/iampanel.webp"],
+  caption: "Scenes from IMPETUS 8.0",
 };
 
 export const institute = {
-  title: "The Institute",
-  badge: "EST. 1856",
+  kicker: "Est. 1856 · 170 years of excellence",
+  title: "IIEST Shibpur",
   paragraphs: [
-    "Founded in 1856, IIEST Shibpur is the second-oldest engineering college in India—evolving from Civil Engineering College to BESU before becoming an Institute of National Importance.",
-    "Ranked among India's premier institutions and among the top 12 NITs (NIRF 2025), it carries a global alumni network and 170+ years of education and research.",
+    "Founded in 1856, IIEST Shibpur is the second-oldest engineering college in India. From Civil Engineering College to BESU, it has stood for academic excellence for over a century.",
+    "Today an Institute of National Importance, it drives innovation through research and a strong global alumni network.",
   ],
   image: "/clock-tower.jpg",
-  caption: "The Clock Tower • IIEST Shibpur",
-  link: "https://www.iiests.ac.in",
-  cta: "Visit Official Website",
+  link: "https://www.iiests.ac.in/",
 };
 
 export const department = {
-  title: "The Department & SME",
-  badge: "SINCE 1921",
+  kicker: "Forging mechanical excellence since 1921",
+  title: "Department & SME",
   paragraphs: [
-    "Mechanical engineering at Shibpur began with a diploma course in 1921 and a degree programme in 1930, uniting mechanics, thermo-fluids, design, and manufacturing.",
-    "Academic and cultural initiatives are led by the Society of Mechanical Engineers (SME), supported by student chapters of SAE, ASME, and ISHRAE.",
+    "The Department of Mechanical Engineering began on 4 March 1921 with a diploma programme, followed by undergraduate studies in 1930 and postgraduate programmes in 1954.",
+    "Its emphasis on structured teaching and impactful research has produced competent engineers and influential researchers.",
+    "Academic and cultural activities are led by the Society of Mechanical Engineers, supported by student chapters of SAE, ASME and ISHRAE.",
   ],
-  society:
-    "Engineering the future, rooted in legacy—SME connects batches through technical events, industry-academia dialogues, and collaborative builds.",
+  motto: "Engineering the future, rooted in legacy.",
   logo: "/sme-logo.png",
-  cta: "Know more about us",
-  href: "/about",
 };
 
 export const aftermovie = {
-  title: "IMPETUS 9.0: The Aftermovie",
-  text: "Relive the ninth edition before the tenth edition begins.",
-  youtubeId: "", // the part after v= in the YouTube watch URL
+  title: "9.0 Aftermovie",
+  text: "Momentum in motion. Look back before the tenth begins.",
+  youtubeId: "", // the part after v= in the video link
 };
 
 export const footer = {
-  line: "Department of Mechanical Engineering, IIEST Shibpur, Howrah, West Bengal",
+  line: "Department of Mechanical Engineering, IIEST Shibpur",
   links: [
-    { label: "About & SME", href: "/about" },
-    { label: "Institute website", href: "https://www.iiests.ac.in" },
+    { label: "Events", href: "https://www.theimpetus.site/events" },
+    { label: "Sponsors", href: "https://www.theimpetus.site/sponsors" },
+    { label: "Gallery", href: "https://www.theimpetus.site/gallery" },
   ],
 };

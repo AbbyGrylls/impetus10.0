@@ -8,8 +8,7 @@ export default function useStoryMotion(root) {
     const el = root.current;
     const page = document.documentElement;
     let ctx;
-    const cleanups = [];
-
+  
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
     page.style.overflow = "hidden"; // locked until the intro finishes
@@ -38,60 +37,25 @@ export default function useStoryMotion(root) {
         });
 
         // Clippings drop out of 3D space and settle at their own angle
+        // Every effect finishes exactly when its screen is fully in view
+        const arrive = (node) => scrub(node.closest("[data-fit]"), "top bottom", "top top");
         all("[data-clip]").forEach((c, i) => {
-          gsap.from(c, {
-            z: -700, y: 220, rotationX: 55, rotationY: i % 3 === 1 ? 0 : i ? -40 : 40, autoAlpha: 0,
-            scrollTrigger: scrub(c.parentElement, "top 95%", "top 35%"),
-          });
+          gsap.from(c, { y: 120, z: -400, rotationY: (i - 1) * 50, autoAlpha: 0, scrollTrigger: arrive(c) });
         });
-
-        // The two boards swing shut like doors, from the outer edges
         all("[data-door]").forEach((d) => {
           const side = Number(d.dataset.door);
-          gsap.from(d, {
-            rotationY: side * 75, z: -300, autoAlpha: 0.2,
-            transformOrigin: side > 0 ? "0% 50%" : "100% 50%",
-            scrollTrigger: scrub(d.parentElement, "top 95%", "top 20%"),
-          });
+          gsap.from(d, { rotationY: side * 55, autoAlpha: 0.2, transformPerspective: 1200,
+            transformOrigin: side > 0 ? "0% 50%" : "100% 50%", scrollTrigger: arrive(d) });
         });
-
-        // The screen rises off the table
-        gsap.from("[data-screen]", {
-          rotationX: 65, scale: 0.6, y: 120,
-          scrollTrigger: scrub("[data-theatre]", "top 90%", "center center"),
-        });
+        gsap.from("[data-screen]", { rotationX: 60, scale: 0.7, transformPerspective: 1200, scrollTrigger: arrive(el.querySelector("[data-screen]")) });
 
         all("[data-gear]").forEach((g) => {
           gsap.to(g, { rotation: 360 * Number(g.dataset.gear), svgOrigin: "50 50", ease: "none", scrollTrigger: scrub(g.parentElement) });
         });
-        all("[data-hand]").forEach((h) => {
-          gsap.to(h, { rotation: 360 * Number(h.dataset.hand), svgOrigin: "50 50", ease: "none", scrollTrigger: scrub(h.closest("figure")) });
-        });
-        all("[data-ticker]").forEach((t) => {
-          const d = Number(t.dataset.ticker);
-          gsap.fromTo(t, { xPercent: d > 0 ? 0 : -40 }, { xPercent: d > 0 ? -40 : 0, ease: "none", scrollTrigger: scrub(t.parentElement) });
-        });
-        gsap.from("[data-coin]", { rotationY: 900, scale: 0.3, scrollTrigger: scrub("[data-coin]", "top bottom", "center 60%") });
+        gsap.from("[data-coin]", { rotationY: 900, scale: 0.3, scrollTrigger: arrive(el.querySelector("[data-coin]")) });
+        page.style.scrollSnapType = "y proximity"; // settles on a whole screen
       }, el);
 
-      // Boards tilt toward the mouse
-      el.querySelectorAll("[data-tilt]").forEach((card) => {
-        const move = (e) => {
-          const r = card.getBoundingClientRect();
-          gsap.to(card, {
-            rotationY: ((e.clientX - r.left) / r.width - 0.5) * 10,
-            rotationX: (0.5 - (e.clientY - r.top) / r.height) * 8,
-            transformPerspective: 900, duration: 0.4,
-          });
-        };
-        const leave = () => gsap.to(card, { rotationX: 0, rotationY: 0, duration: 0.6 });
-        card.addEventListener("pointermove", move);
-        card.addEventListener("pointerleave", leave);
-        cleanups.push(() => {
-          card.removeEventListener("pointermove", move);
-          card.removeEventListener("pointerleave", leave);
-        });
-      });
     };
 
     const observer = new MutationObserver(start);
@@ -101,7 +65,7 @@ export default function useStoryMotion(root) {
     return () => {
       observer.disconnect();
       page.style.overflow = "";
-      cleanups.forEach((f) => f());
+      page.style.scrollSnapType = "";
       ctx?.revert();
     };
   }, [root]);
