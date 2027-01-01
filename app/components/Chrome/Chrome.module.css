@@ -1,48 +1,61 @@
-/* ---------- Top bar: edge to edge, heavy blur ---------- */
-.top { position: fixed; z-index: 55; top: 0; left: 0; right: 0; height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1.5rem 0 96px; box-sizing: border-box; font-family: Georgia, serif; color: #141413; background: rgba(236, 235, 230, 0.35); backdrop-filter: blur(28px) saturate(0.8); -webkit-backdrop-filter: blur(28px) saturate(0.8); border-bottom: 1px solid rgba(20, 20, 19, 0.18); }
-.top b { display: block; font-size: 1.3rem; letter-spacing: 0.08em; line-height: 1.2; }
-.top small { display: block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
-.logos { display: flex; gap: 1rem; }
-.logos img { height: 48px; width: auto; max-width: 100px; object-fit: contain; }
+/* ---------- Top bar: edge to edge, frosted paper ---------- */
+/* Write backdrop-filter alone: adding the -webkit- line by hand makes the build drop the standard one */
+.top { position: fixed; z-index: 55; top: 0; left: 0; right: 0; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1.5rem; box-sizing: border-box; color: #141413; background: rgba(236, 235, 230, 0.95); backdrop-filter: blur(24px); border-bottom: 1px solid rgba(20, 20, 19, 0.22); }
+.brand { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+.brand b { font-size: 1.9rem; font-weight: 400; letter-spacing: 0.03em; line-height: 1; white-space: nowrap; }
+.brand i { color: #b4520f; font-style: normal; }
+.brand small { padding-left: 1rem; border-left: 1px solid rgba(20, 20, 19, 0.35); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; line-height: 1.9; text-transform: uppercase; }
+.logos { display: flex; align-items: center; gap: 1rem; flex: none; font-size: 0.72rem; font-weight: 600; }
+.logos img { height: 38px; width: auto; max-width: 100px; object-fit: contain; }
 
-/* ---------- Side rail: attached to the left edge ---------- */
+/* ---------- Side rail: clamped to the left edge ---------- */
 .rail {
-  --rail-height: 420px; /* how tall */
-  --rail-width: 60px;   /* how wide when closed */
+  --rail-width: 52px; /* how wide when closed */
+  --flare: 20px;      /* size of the curves that grip the screen edge */
+  --ink: #121212;
+  --paper: #ecebe6;
   position: fixed; z-index: 50; left: 0;
-  top: calc(50% + 42px); translate: 0 -50%; /* centred below the top bar */
-  height: min(var(--rail-height), calc(100svh - 100px));
+  top: calc(50% + 28px); translate: 0 -50%; /* centred below the top bar */
   width: var(--rail-width);
-  display: flex; flex-direction: column; gap: 0.25rem;
-  padding: 10px 6px 56px; box-sizing: border-box; overflow: hidden auto;
+  max-height: calc(100svh - 122px);
+  display: flex; flex-direction: column; box-sizing: border-box;
+  /* Same double border as the countdown: ink line, paper line, ink panel */
+  border: 3px solid var(--paper); border-left: 0;
   border-radius: 0 18px 18px 0;
-  background: #121212; color: #fff;
+  box-shadow: 0 0 0 2px var(--ink);
+  background: var(--ink); color: #fff;
   font-family: system-ui, sans-serif;
   transition: width 0.3s ease;
 }
-.rail[data-open="true"] { width: 210px; box-shadow: 12px 0 40px rgba(0, 0, 0, 0.45); }
-.rail a, .expand { display: flex; align-items: center; justify-content: flex-start; gap: 14px; flex: none; width: 100%; height: 46px; padding: 0 13px; box-sizing: border-box; border: 0; border-radius: 10px; background: none; color: #fff; text-decoration: none; cursor: pointer; }
-.rail svg { display: block; flex: 0 0 22px; width: 22px; height: 22px; fill: none; stroke: #fff; opacity: 1; visibility: visible; }
+/* The flares carry both border lines round to the edge. 5px = 2px ink + 3px paper */
+.rail::before, .rail::after { content: ""; position: absolute; left: 0; width: var(--flare); height: calc(var(--flare) + 5px); pointer-events: none; background: radial-gradient(circle at 100% 0, transparent calc(var(--flare) - 0.5px), var(--ink) var(--flare) calc(var(--flare) + 1.75px), var(--paper) calc(var(--flare) + 2.25px) calc(var(--flare) + 4.75px), var(--ink) calc(var(--flare) + 5.25px)); }
+.rail::before { bottom: 100%; }
+.rail::after { top: 100%; scale: 1 -1; }
+.rail[data-open="true"] { width: 196px; box-shadow: 0 0 0 2px var(--ink), 12px 0 40px rgba(0, 0, 0, 0.45); }
+.links { display: flex; flex-direction: column; gap: 4px; flex: 0 1 auto; min-height: 0; padding: 4px; overflow: hidden auto; scrollbar-width: none; }
+.rail a, .expand { display: flex; align-items: center; justify-content: flex-start; gap: 14px; flex: none; height: 42px; padding: 0 10px; box-sizing: border-box; border: 0; border-radius: 10px; background: none; color: #fff; text-decoration: none; cursor: pointer; }
+.rail svg { display: block; flex: 0 0 21px; width: 21px; height: 21px; }
 .rail a span { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity 0.2s; }
 .rail[data-open="true"] a span { opacity: 1; }
 .rail a:hover, .expand:hover { background: #262626; }
-.rail a[aria-current="page"] { background: #fff; color: #121212; }
-.rail a[aria-current="page"] svg { stroke: #121212; }
-.rail :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-.expand { position: absolute; bottom: 6px; left: 6px; width: calc(100% - 12px); }
+.rail a[aria-current="page"] { background: #fff; color: var(--ink); }
+.rail :focus-visible { outline: 2px solid #e8741c; outline-offset: -2px; }
+.expand { position: relative; margin: 5px 4px 4px; }
+.expand::before { content: ""; position: absolute; top: -5px; left: 6px; right: 6px; height: 1px; background: rgba(255, 255, 255, 0.22); }
 .expand svg { transition: rotate 0.3s; }
 .rail[data-open="true"] .expand svg { rotate: 180deg; }
 .burger { display: none; }
 .scrim { position: fixed; inset: 0; z-index: 45; }
 
 @media (max-width: 767px) {
-  .top { height: 68px; padding: 0 10px 0 64px; }
-  .top b { font-size: 1rem; }
-  .top small { font-size: 0.5rem; letter-spacing: 0.05em; }
+  .top { height: 54px; padding: 0 10px 0 64px; }
+  .brand { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .brand b { font-size: 1.35rem; }
+  .brand small { padding: 0; border: 0; font-size: 0.5rem; letter-spacing: 0.04em; line-height: 1.3; }
   .logos { gap: 0.5rem; }
   .logos img { height: 32px; max-width: 46px; }
-  .burger { display: flex; align-items: center; justify-content: center; position: fixed; z-index: 60; top: 12px; left: 10px; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #121212; color: #fff; }
-  .rail { z-index: 58; top: 76px; height: auto; max-height: calc(100svh - 90px); width: 220px; padding-bottom: 10px; translate: -110% 0; transition: translate 0.3s; }
+  .burger { display: flex; align-items: center; justify-content: center; position: fixed; z-index: 60; top: 5px; left: 10px; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #121212; color: #fff; }
+  .rail { z-index: 58; top: 76px; max-height: calc(100svh - 110px); width: 220px; translate: -110% 0; transition: translate 0.3s; }
   .rail[data-open="true"] { width: 220px; translate: 0 0; }
   .expand { display: none; }
 }
