@@ -9,7 +9,7 @@ const CALENDAR = `https://calendar.google.com/calendar/render?${new URLSearchPar
   action: "TEMPLATE",
   text: "Industry-Academia Meet, IMPETUS 10.0",
   dates: "20270214T033000Z/20270214T123000Z",
-  location: "IIEST Shibpur, Howrah, West Bengal",
+  location: "Institute Hall (I-Hall), IIEST Shibpur, Howrah, West Bengal",
 })}`;
 
 export default function SeeYou() {
@@ -17,7 +17,7 @@ export default function SeeYou() {
     <section className={s.band} aria-labelledby="see-you">
       <h2 id="see-you" className={gothic.className}>See you on 14&nbsp;February</h2>
       <div className={s.side}>
-        <p>Sunday, 9 AM to 6 PM<br />IIEST Shibpur, Howrah</p>
+        <p>Sunday, 9 AM to 6 PM<br />Institute Hall (I-Hall)<br />IIEST Shibpur, Howrah</p>
         <div className={s.links}>
           <a href={CALENDAR} {...out}><CalendarPlus size={18} aria-hidden="true" />Add to calendar</a>
           <a href={MAP} {...out}><MapPin size={18} aria-hidden="true" />Get directions</a>

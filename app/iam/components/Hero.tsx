@@ -22,7 +22,7 @@ export default function Hero() {
           <div className={`${s.foot} ${gothic.className}`}>
             <p><time dateTime="2027-02-14">14 Feb 2027</time></p>
             <p>9 AM to 6 PM</p>
-            <p>IIEST Shibpur</p>
+            <p>Institute Hall, IIEST Shibpur</p>
             <a href="#speakers">See the speakers</a>
           </div>
         </div>

@@ -30,6 +30,16 @@ export const Mic = ({ className = "" }: Props) => (
   </svg>
 );
 
+// The hall, its door open
+export const Hall = ({ className = "" }: Props) => (
+  <svg className={`${s.art} ${className}`} viewBox="0 0 220 150" aria-hidden="true">
+    <path d="M14 52L110 6L206 52ZM22 52V64H198V52M10 138H210M2 148H218" />
+    <path d="M34 64V138M48 64V138M66 64V138M80 64V138M140 64V138M154 64V138M172 64V138M186 64V138" />
+    <path d="M95 138V92A15 15 0 0 1 125 92V138Z" className={s.dot} />
+    <circle cx="110" cy="36" r="7" />
+  </svg>
+);
+
 // An auditorium seen from above, with one seat taken
 export const Seats = ({ className = "" }: Props) => (
   <svg className={`${s.art} ${className}`} viewBox="-112 -6 224 118" aria-hidden="true">

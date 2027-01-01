@@ -27,6 +27,7 @@
 }
 @keyframes sink { to { scale: 0.9; opacity: 0.35; border-radius: 32px; } }
 
+@media (max-width: 1000px) { .foot { flex-wrap: wrap; } .foot a { margin-left: 0; } }
 @media (max-width: 767px) {
   .hero { --edge: 16px; }
   .copy h1 { font-size: 15.4vw; }
