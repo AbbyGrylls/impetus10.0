@@ -1,12 +1,4 @@
 .art { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .axis { stroke-width: 1; stroke-dasharray: 14 5 3 5; opacity: 0.4; }
-.dot { fill: var(--dot, var(--accent)); stroke: none; }
-.curve { stroke: var(--dot, var(--accent)); stroke-width: 3.5; }
-.sweep { stroke: var(--accent); stroke-width: 15; stroke-dasharray: 1; }
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .sweep { animation: sweep linear both; animation-timeline: view(); animation-range: entry 30% entry 100%; }
-  }
-}
-@keyframes sweep { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.dot { fill: var(--accent); stroke: none; }
+.sweep { stroke: var(--accent); stroke-width: 15; }
