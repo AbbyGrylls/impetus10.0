@@ -45,9 +45,14 @@
 
 .patch {
   position: absolute;
-  inset: 28% 0;
-  background: radial-gradient(closest-side, rgba(238, 237, 233, 0.97) 55%, transparent);
+  inset: 6% -4% 2%;
+  background: radial-gradient(closest-side,
+    rgba(240, 239, 235, 0.98) 48%,
+    rgba(240, 239, 235, 0.86) 68%,
+    rgba(240, 239, 235, 0.4) 86%,
+    transparent);
 }
+.hero .controls { top: 96px; } /* keeps the test buttons below the taller bar */
 
 .title {
   position: relative;
@@ -127,3 +132,14 @@
 
 /* No jitter while the camera zooms */
 .hero[data-zooming] .screen { animation-play-state: paused; }
+
+/* ---- Title card: sponsor and dates above, department below, timer at the foot ---- */
+.title { font-size: min(14vw, 14rem, 30svh); }
+.lockup { position: relative; display: flex; flex-direction: column; align-items: stretch; width: max-content; text-align: center; }
+.meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding: 0 0.3em; font-family: Georgia, serif; text-align: left; }
+.meta p { margin: 0; font-weight: 700; font-size: clamp(0.75rem, 1.7vw, 1.5rem); text-transform: uppercase; }
+.meta small { display: block; color: #a4520f; font-size: 0.6em; letter-spacing: 0.28em; }
+.meta .dates { margin-right: clamp(0.5rem, 4vw, 4rem); text-align: right; }
+.dept { margin: 0; padding-top: 0.5rem; border-top: 3px double #151514; font: 700 clamp(0.6rem, 1.4vw, 1.15rem) Georgia, serif; letter-spacing: 0.1em; text-transform: uppercase; }
+.after.dock { position: absolute; left: 0; right: 0; bottom: max(2.5svh, env(safe-area-inset-bottom)); }
+.controls { top: 76px; bottom: auto; }

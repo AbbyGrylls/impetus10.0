@@ -4,6 +4,11 @@ export default function IntroTitle({ fontClass, children }) {
   return (
     <div className={s.front}>
       <div data-patch className={s.patch} />
+      <div className={s.lockup}>
+        <div data-after className={`${s.after} ${s.meta}`}>
+          <p className={s.sponsor}><small>Title sponsor</small>To be announced</p>
+          <p className={s.dates}><small>2027</small>Feb 13 · 14 · 15</p>
+        </div>
       <h1 className={`${s.title} ${fontClass}`} aria-label="IMPETUS X">
         <span data-word>IMPETUS</span>
         <span data-slot className={s.slot} aria-hidden="true"><span data-num /></span>
@@ -13,7 +18,9 @@ export default function IntroTitle({ fontClass, children }) {
           </svg>
         </span>
       </h1>
-      <div data-after className={s.after}>{children}</div>
+        <p data-after className={`${s.after} ${s.dept}`}>Department of Mechanical Engineering, IIEST Shibpur</p>
+      </div>
+      <div data-after className={`${s.after} ${s.dock}`}>{children}</div>
     </div>
   );
 }
