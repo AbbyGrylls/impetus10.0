@@ -6,6 +6,7 @@
 .sheet { position: relative; padding: clamp(3.4rem, 7vw, 6rem) var(--edge) calc(clamp(3.4rem, 7vw, 6rem) + var(--curve)); border-radius: var(--curve) var(--curve) 0 0; }
 .sheet + .sheet { margin-top: calc(-1 * var(--curve)); }
 .sheet:first-child { padding-top: clamp(2rem, 5vw, 3.2rem); }
+@media (min-width: 1001px) { .flush { padding-top: 0; } } /* its first section brings its own space */
 .paper { background: var(--paper); color: var(--ink); }
 .ink { background: #0c0c0b; color: var(--paper); }
 
