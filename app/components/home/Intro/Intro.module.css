@@ -1,0 +1,130 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0c0c0b;
+  --t: min(17vw, 20rem, 34svh); /* title size: the title card and the front pages all use it */
+  color: #151514;
+}
+
+.tenth, .pile, .desk { position: absolute; inset: 0; }
+.tenth { opacity: 0; visibility: hidden; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4); }
+.pile { display: grid; place-items: center; }
+
+/* Whole-screen jitter. Slightly oversized so edges never show. */
+.screen { position: absolute; inset: -4px; animation: jitter 2.3s steps(1, end) infinite; }
+
+/* The tenth paper would otherwise shake twice */
+.tenth > div > div:first-child { animation: none; }
+
+@keyframes jitter {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  9% { transform: translate(0.8px, -0.5px); }
+  17% { transform: translate(-0.4px, 0.3px); }
+  31% { transform: translate(-1.1px, -0.6px) rotate(-0.05deg); }
+  38% { transform: translate(0.3px, 0.2px); }
+  52% { transform: translate(0.6px, 1px); }
+  63% { transform: translate(-0.3px, -0.2px) rotate(0.07deg); }
+  71% { transform: translate(1.3px, 0.4px); }
+  86% { transform: translate(-0.7px, 0.7px); }
+  93% { transform: translate(0.2px, -0.9px); }
+}
+
+/* The paper texture only jitters once everything has settled */
+.hero:not([data-done]) .screen { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen { animation: none; }
+}
+
+/* Dark desk with the logo on it */
+.desk { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0c0c0b; }
+.desk img { width: clamp(180px, 34svh, 340px); height: auto; }
+.bar { width: clamp(120px, 20svh, 200px); height: 2px; margin-top: 0.5rem; background: rgba(255, 255, 255, 0.16); }
+.bar span { display: block; height: 100%; background: #e8741c; transform: scaleX(0); transform-origin: left; }
+
+/* ---- Title card: everything is sized from --t, so the composition scales as one piece ---- */
+.front {
+  position: relative;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding-top: 74px; /* centre in the space below the top bar */
+}
+
+/* The tenth paper's nameplate, like the other editions. It clears as the camera moves in */
+.band { position: absolute; left: 0; right: 0; box-sizing: border-box; border-block: max(3px, 0.03em) double #151514; background: #efeeea; font-size: var(--t); }
+
+.lockup { position: relative; z-index: 0; width: max-content; font-size: var(--t); }
+
+/* Calm paper directly behind the title card, same strength on every side */
+.patch {
+  position: absolute;
+  z-index: -1;
+  inset: -0.22em -0.3em;
+  border-radius: 0.3em;
+  background: rgba(240, 239, 235, 0.95);
+  filter: blur(0.13em);
+}
+
+.title {
+  position: relative;
+  margin: 0;
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* IMPETUS, with fine worn-ink flecks */
+.title > [data-word] {
+  display: inline-block;
+  --wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='180' viewBox='0 0 520 180'%3E%3Cdefs%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.34' numOctaves='2' seed='13'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 16 -11.9'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='520' height='180' fill='%23fff'/%3E%3Crect width='520' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--wear);
+  mask-image: var(--wear);
+  -webkit-mask-mode: luminance;
+  mask-mode: luminance;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+/* 10.0 starts right after the S. The slash of the X wipes it away */
+.title > .slot { position: absolute; top: 0; padding-left: 0.2em; }
+
+.xWrap {
+  --gap: 0.15em; /* space between IMPETUS and X */
+  display: inline-block;
+  width: 1.09em;
+  margin-left: var(--gap);
+  vertical-align: baseline;
+}
+/* Each slash uncovers part of the X as its line is drawn. Hidden until the intro draws it */
+.slash { fill: none; stroke: #fff; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+.x { display: block; width: 1.09em; height: 0.72em; overflow: visible; fill: currentColor; }
+
+.after { position: relative; opacity: 0; visibility: hidden; text-align: center; }
+
+/* Sponsor, countdown and dates */
+.meta { margin: 0; font-size: max(0.145em, 1.2rem); line-height: 1; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+.meta small { display: block; margin-bottom: 0.45em; color: #a4520f; font: 600 max(0.42em, 0.62rem) / 1 Inter, system-ui, sans-serif; letter-spacing: 0.16em; }
+.after.sponsor { padding-left: 0.2em; text-align: left; }
+.foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 0.06em; }
+.clock { width: 2.72em; padding-left: 0.03em; text-align: left; }
+.dates { font-size: max(0.24em, 1.3rem); text-align: right; }
+.dates small { font-size: max(0.255em, 0.62rem); }
+
+@media (max-width: 767px) {
+  .front { padding-top: 64px; }
+  .hero { --t: min(17.6vw, 30svh); }
+  .title > .slot { padding-left: 0.1em; }
+  /* Too narrow to sit beside the tail: the countdown takes the full width below it */
+  .foot { flex-direction: column-reverse; align-items: stretch; gap: 2rem; }
+  .clock { width: 100%; }
+}

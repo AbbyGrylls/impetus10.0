@@ -1,1 +1,3 @@
-//start code here
+export default function TeamPage() {
+  return <main>Coming soon</main>;
+}

@@ -1,1 +1,3 @@
-//start code here
+export default function AboutPage() {
+  return <main>Coming soon</main>;
+}
