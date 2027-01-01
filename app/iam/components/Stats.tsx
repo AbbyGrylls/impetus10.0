@@ -1,21 +1,27 @@
-import Countdown from "../../components/home/Intro/Countdown";
 import { gothic } from "../../components/shared/fonts";
 import { Dial, Mic, Seats } from "./Art";
 import page from "../iam.module.css";
 import s from "./Stats.module.css";
 
 const ATTENDEES = "TBA"; // put the expected number here
+const TOPICS = ["Industry best practices", "Employability across engineering", "Finding and nurturing talent", "From classroom to workplace"];
 
 export default function Stats() {
   return (
-    <section className={s.grid} aria-label="The meet in numbers">
+    <section className={s.grid} aria-label="About the meet">
       <div className={`${page.tile} ${page.ink} ${page.rise} ${s.hours}`}>
         <Dial className={s.dial} />
         <p><b className={gothic.className}>9 hours</b> Sunday, 9 AM to 6&nbsp;PM</p>
       </div>
-      <div className={`${page.tile} ${page.orange} ${page.rise} ${s.count}`}>
-        <h2>14 February 2027, 9 AM</h2>
-        <div className={gothic.className}><Countdown from="2027-02-14T09:00:00+05:30" until="2027-02-14T18:00:00+05:30" over="That’s a wrap. Thank you for joining the meet." /></div>
+      <div className={`${page.tile} ${page.orange} ${page.rise} ${s.about}`}>
+        <div>
+          <h2 className={gothic.className}>One room for academia and industry</h2>
+          <p>The meet brings the people who teach engineering and the people who hire engineers together with students, to close the gap between what is learned and what is expected.</p>
+        </div>
+        <div>
+          <h3>What we will talk about</h3>
+          <ul className={gothic.className}>{TOPICS.map((topic) => <li key={topic}>{topic}</li>)}</ul>
+        </div>
       </div>
       <div className={`${page.tile} ${page.light} ${page.rise} ${s.fact}`}>
         <Mic className={s.art} />

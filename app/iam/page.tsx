@@ -6,6 +6,7 @@ import Speakers from "./components/Speakers";
 import Benefits from "./components/Benefits";
 import Gallery from "./components/Gallery";
 import PastSpeakers from "./components/PastSpeakers";
+import SeeYou from "./components/SeeYou";
 import s from "./iam.module.css";
 
 export default function IAMPage() {
@@ -23,6 +24,7 @@ export default function IAMPage() {
           <Gallery />
           <PastSpeakers />
         </div>
+        <SeeYou />
       </div>
     </main>
   );

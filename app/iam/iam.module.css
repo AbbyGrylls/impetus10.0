@@ -12,7 +12,7 @@
   box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.45);
 }
 .section { margin-top: clamp(4rem, 7.5vw, 6.5rem); scroll-margin-top: 2rem; }
-.past { margin: clamp(4rem, 7.5vw, 6.5rem) calc(-1 * var(--edge)) 0; padding: clamp(3rem, 6vw, 5rem) var(--edge); border-bottom: 1px solid rgba(236, 235, 230, 0.22); background: #0c0c0b; color: var(--paper); }
+.past { margin: clamp(4rem, 7.5vw, 6.5rem) calc(-1 * var(--edge)) 0; padding: clamp(3rem, 6vw, 5rem) var(--edge); background: #0c0c0b; color: var(--paper); }
 .past > section:first-child { margin-top: 0; }
 
 .header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.8rem 2rem; margin-bottom: clamp(1.2rem, 2.4vw, 2rem); }

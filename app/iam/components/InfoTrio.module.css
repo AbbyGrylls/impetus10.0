@@ -1,31 +1,26 @@
-.panels { --pad: clamp(1.3rem, 2.2vw, 1.9rem); display: flex; gap: var(--gap); height: clamp(460px, 66svh, 560px); }
-.panel { display: flex; flex: 1 1 0; align-items: flex-end; min-width: 0; transition: flex-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.panel[data-open="true"] { flex-grow: 2.5; }
-.panel:nth-child(3) { --dot: var(--ink); }
+.frame { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: clamp(560px, 78svh, 680px); overflow: hidden; border-radius: 20px; background: var(--ink); color: #fff; }
+.frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(12, 12, 11, 0.12) 22%, rgba(12, 12, 11, 0.84) 56%, rgba(12, 12, 11, 0.95)); pointer-events: none; }
 
-/* Anchored to the right edge, so a closed panel shows a crop of its drawing */
-.art { position: absolute; top: var(--pad); right: var(--pad); height: 46%; width: auto; }
-.art.gears { top: 0; right: 0; height: 62%; fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.5; }
+/* The aims are not positioned, so every photo fills the whole frame and they fade into each other */
+.aim { display: flex; align-items: flex-end; }
+.aim img { pointer-events: none; object-fit: cover; object-position: 50% 0; opacity: 0; transition: opacity 0.7s ease; }
+.aim:hover img, .frame:not(:has(.aim:hover)) .aim:first-child img { opacity: 1; }
 
-.info { position: relative; width: 100%; padding: var(--pad); }
-.info h3 { margin: 0; max-width: 11em; font-size: clamp(1.9rem, 2.9vw, 2.7rem); font-weight: 400; line-height: 1; text-transform: uppercase; text-wrap: balance; }
-.info button { padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit; text-align: left; text-transform: inherit; cursor: pointer; }
-.info button::before { content: ""; position: absolute; inset: 0; }
-.panel:has(button:focus-visible) { outline: 3px solid #c2560c; outline-offset: 3px; }
-.info button:focus-visible { outline: none; }
-/* The text keeps one width, so its lines do not jump while the panel opens */
-.more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s; }
-.more p { overflow: hidden; margin: 0; width: min(34rem, 38vw); font-size: 0.95rem; line-height: 1.55; }
-.more p::before { content: ""; display: block; height: 0.9rem; }
-.panel[data-open="true"] .more { grid-template-rows: 1fr; opacity: 1; transition-delay: 0.1s; }
+.words { position: relative; z-index: 1; display: grid; grid-template-rows: auto 1fr; align-self: end; margin: 0 0 clamp(1.4rem, 2.4vw, 2.2rem); padding: 0 clamp(1.2rem, 2.2vw, 2rem); border-left: 1px solid rgba(255, 255, 255, 0.28); }
+.aim:first-child .words { border-left: 0; }
+.words h3 { display: flex; align-items: flex-end; min-height: 3em; margin: 0; font-size: clamp(1.9rem, 2.9vw, 2.7rem); font-weight: 400; line-height: 1; text-transform: uppercase; text-wrap: balance; transition: color 0.3s; }
+.words p { min-height: 9.4em; margin: 0.9rem 0 0; color: #dddbd3; font-size: 0.93rem; line-height: 1.55; }
+.aim:hover h3 { color: #f0904a; }
 
-/* Small screens: stacked, all open */
+@media (max-width: 1250px) { .words p { min-height: 12.5em; } }
+/* Small screens: each aim gets its own photo */
 @media (max-width: 900px) {
-  .panels { flex-direction: column; height: auto; }
-  .panel, .panel[data-open="true"] { flex: none; flex-direction: column; align-items: stretch; }
-  .art, .art.gears { position: static; align-self: flex-end; width: auto; height: 170px; margin: var(--pad) var(--pad) 0 0; }
-  .art.gears { width: 100%; height: 200px; margin: 0; }
-  .more { grid-template-rows: 1fr; opacity: 1; }
-  .more p { width: auto; }
+  .frame { grid-template-columns: minmax(0, 1fr); gap: var(--gap); min-height: 0; border-radius: 0; background: none; }
+  .frame::after { display: none; }
+  .aim { position: relative; overflow: hidden; min-height: 470px; border-radius: 20px; background: var(--ink); }
+  .aim::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 15%, rgba(12, 12, 11, 0.86) 52%, #0c0c0b); }
+  .aim img, .frame:not(:has(.aim:hover)) .aim:first-child img { height: 62% !important; opacity: 1; }
+  .words { padding: 0 1.3rem; border-left: 0; }
+  .words h3, .words p { min-height: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .panel, .more { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .aim img, .words h3 { transition: none; } }

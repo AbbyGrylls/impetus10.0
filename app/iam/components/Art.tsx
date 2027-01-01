@@ -41,27 +41,6 @@ export const Seats = ({ className = "" }: Props) => (
   </svg>
 );
 
-// Many rays, one focus
-export const Lens = ({ className = "" }: Props) => (
-  <svg className={`${s.art} ${className}`} viewBox="0 0 320 240" aria-hidden="true">
-    <path className={s.axis} d="M0 120H320M130 0V240" />
-    <path d="M130 14C160 70 160 170 130 226C100 170 100 70 130 14Z" />
-    {[40, 72, 104, 136, 168, 200].map((y) => <path key={y} d={`M0 ${y}H130L262 120L320 ${(120 + ((120 - y) * 58) / 132).toFixed(1)}`} />)}
-    <circle cx="262" cy="120" r="9" className={s.dot} />
-  </svg>
-);
-
-// A rising curve over its columns
-export const Growth = ({ className = "" }: Props) => (
-  <svg className={`${s.art} ${className}`} viewBox="0 0 320 240" aria-hidden="true">
-    <path className={s.axis} d="M0 60H320M0 120H320M0 180H320" />
-    <path d="M0 236H320" />
-    {[[14, 196], [66, 180], [118, 152], [170, 112], [222, 62]].map(([x, y]) => <path key={x} d={`M${x} 236V${y}H${x + 34}V236`} />)}
-    <path className={s.curve} d="M6 186C110 176 190 120 290 18" />
-    <circle cx="290" cy="18" r="9" className={s.dot} />
-  </svg>
-);
-
 // A bust on its centre lines: the speaker we have yet to draw
 export const Bust = ({ className = "" }: Props) => (
   <svg className={`${s.art} ${className}`} viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
