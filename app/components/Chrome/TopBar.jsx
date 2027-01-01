@@ -2,9 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { League_Gothic, Inter } from "next/font/google";
 import useIntroDone from "./useIntroDone";
 import s from "./Chrome.module.css";
 
+const gothic = League_Gothic({ subsets: ["latin"] });
+const sans = Inter({ subsets: ["latin"] });
 const LOGOS = [["SME", "/sme-logo.png"], ["IIEST Shibpur", "/iiest-logo.png"]];
 
 export default function TopBar() {
@@ -28,9 +31,9 @@ export default function TopBar() {
 
   if (!show) return null;
   return (
-    <header ref={bar} className={s.top}>
-      <div>
-        <b>IMPETUS 10.0</b>
+    <header ref={bar} className={`${s.top} ${sans.className}`}>
+      <div className={s.brand}>
+        <b className={gothic.className}>IMPETUS <i>10.0</i></b>
         <small>Department of Mechanical Engineering</small>
       </div>
       <div className={s.logos}>
