@@ -7,6 +7,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type FocusEvent,
   type MouseEvent,
 } from "react";
 import { ChevronRight, ChevronUp } from "lucide-react";
@@ -15,6 +16,7 @@ import page from "../../iam/iam.module.css"; // the sheets, colours and headings
 import { teamsData, type Team } from "../data/teamsData";
 import TeamRow from "./TeamRow";
 import OptionWheel from "./OptionWheel";
+import useCascade, { sheetTop } from "./useCascade";
 import styles from "./Teams.module.css";
 
 function isLeaderPost(post: string): boolean {
@@ -57,14 +59,17 @@ export default function TeamsView() {
   const mobileHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const mobileFlipRef = useRef<{ top: number; left: number } | null>(null);
   const ignoreScrollRef = useRef(0);
-  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const phoneRef = useRef<HTMLElement | null>(null);
+  const deskRef = useRef<HTMLElement | null>(null);
+  useCascade(phoneRef);
+  useCascade(deskRef);
   const [activeTeamIndex, setActiveTeamIndex] = useState(0);
   const [mobileSelectedSlug, setMobileSelectedSlug] = useState<string | null>(
     null
   );
 
   const teamNames = useMemo(
-    () => teamsList.map((team) => team.teamName),
+    () => teamsList.map((team) => team.teamName.replace(/ Team$/, "")),
     [teamsList]
   );
 
@@ -82,7 +87,7 @@ export default function TeamsView() {
       const sections = sectionRefs.current;
       if (!sections.length) return;
 
-      const anchorY = window.innerHeight * 0.32;
+      const anchorY = window.innerHeight * 0.5;
       let nextIdx = 0;
 
       for (let i = 0; i < sections.length; i += 1) {
@@ -107,10 +112,6 @@ export default function TeamsView() {
     };
 
     const onScroll = () => {
-      if (performance.now() >= ignoreScrollRef.current && hoverTimerRef.current) {
-        clearTimeout(hoverTimerRef.current);
-        hoverTimerRef.current = null;
-      }
       if (!rafId) rafId = requestAnimationFrame(updateActiveFromScroll);
     };
 
@@ -130,19 +131,6 @@ export default function TeamsView() {
       window.removeEventListener("resize", onScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
-    };
-  }, []);
-
-  const cancelHoverScroll = useCallback(() => {
-    if (hoverTimerRef.current) {
-      clearTimeout(hoverTimerRef.current);
-      hoverTimerRef.current = null;
-    }
   }, []);
 
   const handleMobileSelectTeam = useCallback(
@@ -191,10 +179,7 @@ export default function TeamsView() {
     setActiveTeamIndex(nextIdx);
     if (!target) return;
 
-    const targetTop = Math.max(
-      0,
-      target.getBoundingClientRect().top + window.scrollY
-    );
+    const targetTop = sheetTop(target);
     const distance = Math.abs(targetTop - window.scrollY);
     const lockMs = Math.min(1800, Math.max(700, distance * 0.45 + 350));
     ignoreScrollRef.current = performance.now() + lockMs;
@@ -202,29 +187,19 @@ export default function TeamsView() {
     window.scrollTo({ top: targetTop, behavior: "smooth" });
   }, []);
 
-  const handleWheelPick = useCallback(
-    (nextIdx: number) => {
-      cancelHoverScroll();
-      scrollToTeam(nextIdx);
-    },
-    [cancelHoverScroll, scrollToTeam]
-  );
-
-  const handleWheelHoverItem = useCallback(
-    (nextIdx: number) => {
-      cancelHoverScroll();
-      hoverTimerRef.current = setTimeout(() => {
-        hoverTimerRef.current = null;
-        scrollToTeam(nextIdx);
-      }, 1000);
-    },
-    [cancelHoverScroll, scrollToTeam]
-  );
+  // Tabbing back into a sheet that is covered brings it out again
+  const handleSheetFocus = useCallback((e: FocusEvent<HTMLElement>) => {
+    const sheet = e.currentTarget;
+    const end = sheetTop(sheet) + Math.max(0, sheet.offsetHeight - window.innerHeight);
+    if (window.scrollY > end && e.target.matches(":focus-visible")) {
+      window.scrollTo({ top: end, behavior: "instant" });
+    }
+  }, []);
 
   return (
     <div className={`${page.root} ${sans.className} ${styles.root}`}>
       {/* PHONE / TABLET (< lg): a list of teams that opens one at a time */}
-      <main className={`${page.sheets} lg:hidden`}>
+      <main ref={phoneRef} className={`${page.sheets} ${styles.stack} lg:hidden`}>
         <Title />
         <div className={`${page.sheet} ${page.paper} ${styles.small}`}>
           {!mobileSelectedTeam ? (
@@ -268,8 +243,8 @@ export default function TeamsView() {
         </div>
       </main>
 
-      {/* DESKTOP (>= lg): every team is a sheet, paper and ink in turn */}
-      <main className={`${page.sheets} hidden lg:block`}>
+      {/* DESKTOP (>= lg): every team is a card, paper and ink in turn, and each slides over the last */}
+      <main ref={deskRef} className={`${page.sheets} ${styles.stack} hidden lg:block`}>
         <Title />
         {teamsList.map((team, idx) => (
           <section
@@ -279,6 +254,7 @@ export default function TeamsView() {
               sectionRefs.current[idx] = el;
             }}
             aria-label={team.teamName}
+            onFocus={handleSheetFocus}
             className={`${page.sheet} ${idx % 2 ? page.ink : page.paper}`}
           >
             <div className={styles.beside}>
@@ -294,35 +270,14 @@ export default function TeamsView() {
       </main>
 
       <div className={styles.owTrack}>
-        <aside
-          aria-label="Team selector wheel"
-          onPointerLeave={cancelHoverScroll}
-          className={`${styles.owRail} ${gothic.className}`}
-        >
-          {/* White on purpose: .owRail blends it into ink on paper and paper on ink */}
+        <div className={`${styles.owRail} ${gothic.className}`}>
           <OptionWheel
             items={teamNames}
-            defaultSelected={0}
             selectedIndex={activeTeamIndex}
-            textColor="#ffffff"
-            activeColor="#ffffff"
-            side="right"
-            fontSize={1.3}
-            spacing={2.5}
-            curve={0.68}
-            tilt={6}
-            blur={0}
-            fade={0.1}
-            minOpacity={0.62}
-            smoothing={220}
-            inset={34}
-            loop
-            draggable
-            onHoverItem={handleWheelHoverItem}
-            onLeaveItem={cancelHoverScroll}
-            onSelectItem={handleWheelPick}
+            onSelectItem={scrollToTeam}
           />
-        </aside>
+        </div>
+        <i className={styles.marker} aria-hidden="true" />
       </div>
     </div>
   );
