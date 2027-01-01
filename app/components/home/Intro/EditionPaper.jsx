@@ -1,5 +1,7 @@
 import { Fragment } from "react";
-import { notes } from "./editions";
+import { anton } from "../../shared/fonts";
+import { notes } from "./newspaperText";
+import { serif } from "./serifFont";
 import s from "./EditionPaper.module.css";
 
 const WIDTHS = [18, 21.5, 19, 20.5, 21, 18]; // same uneven columns as the background
@@ -8,7 +10,7 @@ const COLUMNS = { gridTemplateColumns: WIDTHS.map((w) => `minmax(0, ${w}fr)`).jo
 // Where each edition's story headline sits: [half of the page, first column, columns spanned]
 const PLACE = [["low", 2, 3], ["top", 3, 3], ["low", 1, 3], ["low", 4, 2], ["top", 2, 3], ["low", 3, 3], ["top", 1, 3], ["low", 2, 4], ["low", 3, 2]];
 
-export default function EditionPaper({ edition: e, className, titleClass }) {
+export default function EditionPaper({ edition: e }) {
   const stories = [...e.body, e.side, ...notes];
   const [where, first, span] = PLACE[e.number - 1];
   const subheads = [e.sideHead, "From the Desk", "Workshop Notes"];
@@ -48,7 +50,7 @@ export default function EditionPaper({ edition: e, className, titleClass }) {
   );
 
   return (
-    <article data-page className={`${s.paper} ${className}`}>
+    <article data-page className={`${s.paper} ${serif.className}`}>
       <div className={s.half}>
         <header className={s.header}>
           <p className={s.masthead}>The Impetus Chronicle</p>
@@ -59,7 +61,7 @@ export default function EditionPaper({ edition: e, className, titleClass }) {
         {half("top", 0)}
       </div>
       {/* Same size and place as the real title, so the count reads in one spot */}
-      <p className={`${s.nameplate} ${titleClass}`}>IMPETUS {e.number}.0</p>
+      <p className={`${s.nameplate} ${anton.className}`}>IMPETUS {e.number}.0</p>
       <div className={s.half}>{half("low", 4)}</div>
     </article>
   );

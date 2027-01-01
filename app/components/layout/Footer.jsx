@@ -1,13 +1,9 @@
 import Link from "next/link";
-import { Anton, Inter, League_Gothic } from "next/font/google";
-import { LINKS } from "../Chrome/links";
-import { X_SHAPE } from "../ImpetusIntro/xShape";
-import { COORDINATORS, SOCIALS } from "./footerData";
+import { anton, gothic, sans } from "../shared/fonts";
+import { COORDINATORS, LINKS, SOCIALS } from "../shared/siteData";
+import { X_SHAPE } from "../shared/xShape";
 import s from "./Footer.module.css";
 
-const anton = Anton({ subsets: ["latin"], weight: "400" });
-const gothic = League_Gothic({ subsets: ["latin"] });
-const sans = Inter({ subsets: ["latin"] });
 const out = { target: "_blank", rel: "noreferrer" };
 
 const MAP = "https://www.google.com/maps/search/?api=1&query=IIEST+Shibpur+Howrah";

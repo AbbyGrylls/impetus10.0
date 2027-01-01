@@ -1,7 +1,7 @@
 import "./globals.css";
-import Navbar from "./components/Chrome/Navbar";
-import TopBar from "./components/Chrome/TopBar";
-import Footer from "./components/Footer/Footer";
+import Navbar from "./components/layout/Navbar";
+import TopBar from "./components/layout/TopBar";
+import Footer from "./components/layout/Footer";
 
 export const metadata = {
   title: "IMPETUS X | 10th Edition",

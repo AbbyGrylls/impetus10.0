@@ -4,9 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight, Menu, X } from "lucide-react";
-import { LINKS } from "./links";
+import { LINKS } from "../shared/siteData";
 import useIntroDone from "./useIntroDone";
-import s from "./Chrome.module.css";
+import s from "./Navbar.module.css";
 
 export default function Navbar() {
   const path = usePathname();

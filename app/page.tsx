@@ -1,11 +1,10 @@
-import ImpetusIntro from "./components/ImpetusIntro/ImpetusIntro";
-import BentoStory from "./components/Bento/BentoStory";
-import Countdown from "./components/Fest/Countdown";
+import Highlights from "./components/home/Highlights/Highlights";
+import Intro from "./components/home/Intro/Intro";
 
 export default function Home() {
   return (
     <main>
-      <BentoStory hero={<ImpetusIntro><Countdown /></ImpetusIntro>} />
+      <Highlights hero={<Intro />} />
     </main>
   );
 }
