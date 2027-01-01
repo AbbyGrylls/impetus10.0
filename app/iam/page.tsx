@@ -1,6 +1,6 @@
 import { sans } from "../components/shared/fonts";
 import Hero from "./components/Hero";
-import Stats from "./components/Stats";
+import Ticket from "./components/Ticket";
 import Speakers from "./components/Speakers";
 import Benefits from "./components/Benefits";
 import Gallery from "./components/Gallery";
@@ -12,13 +12,12 @@ export default function IAMPage() {
   return (
     <main className={`${s.root} ${sans.className}`}>
       <Hero />
-      {/* Slides up over the hero, like the home page */}
-      <div className={s.sheet}>
-        <Stats />
-        <Speakers />
-        <Benefits />
-        {/* This year is on paper, the past is on ink */}
-        <div className={s.past}>
+      {/* Slides up over the hero, like the home page. Each chapter is a sheet of its own */}
+      <div className={s.sheets}>
+        <div className={`${s.sheet} ${s.paper}`}><Ticket /></div>
+        <div className={`${s.sheet} ${s.ink}`}><Speakers /></div>
+        <div className={`${s.sheet} ${s.paper}`}><Benefits /></div>
+        <div className={`${s.sheet} ${s.ink}`}>
           <Gallery />
           <PastSpeakers />
         </div>

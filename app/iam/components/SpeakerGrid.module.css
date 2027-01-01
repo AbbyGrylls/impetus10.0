@@ -1,23 +1,30 @@
-.wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
-.head { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding-right: 1rem; }
-.wall[data-right="true"] .head { grid-column: 4 / 6; grid-row: 1; padding: 0 0 0 1rem; }
-.head h2 { font-size: clamp(4rem, 9vw, 8.4rem); line-height: 0.86; }
-.head p { margin: 0; max-width: 24em; font-size: 1rem; line-height: 1.5; }
+.badges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.7vw, 24px); margin: 0; padding: 0; list-style: none; }
+.badge { --card: var(--paper); --text: var(--ink); --soft: #55534c; --strap: var(--accent); --on-strap: var(--ink); --back: #dcdad2; display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 18px; background: var(--card); color: var(--text); transform-origin: 50% 20px; }
+[data-past="true"] .badge { --card: #1f1f1d; --text: var(--paper); --soft: #b5b3aa; --strap: #33322e; --on-strap: var(--paper); --back: #2a2926; }
+.badge p, .badge h3 { margin: 0; }
 
-.card { display: flex; align-items: flex-end; aspect-ratio: 4 / 5; }
-.card img { object-fit: cover; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.card:hover img { transform: scale(1.05); }
-.bust { position: absolute; left: 10%; bottom: 27%; width: 80%; height: 64%; overflow: hidden; opacity: 0.8; }
-.info { position: relative; z-index: 1; width: 100%; padding: clamp(0.9rem, 1.3vw, 1.2rem); }
-.info h3 { margin: 0; padding-top: 0.8rem; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); font-size: clamp(1.45rem, 2vw, 1.8rem); font-weight: 400; line-height: 1; text-transform: uppercase; }
-.info p { margin: 0.45rem 0 0; font-size: 0.82rem; line-height: 1.4; }
-.pictured::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(8, 8, 7, 0.9)); }
-.pictured .info h3 { border-top: 0; }
+/* The coloured end of the badge, with the slot for the lanyard */
+.strap { position: relative; display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 1.1rem; background: var(--strap); color: var(--on-strap); font-size: 1.35rem; line-height: 1; text-transform: uppercase; }
+.strap::after { content: ""; position: absolute; left: 50%; top: 50%; width: 52px; height: 11px; border-radius: 9px; background: #0c0c0b; translate: -50% -50%; }
 
-/* Four, then two across: the title takes a row of its own */
-@media (max-width: 1000px) {
-  .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .head, .wall[data-right="true"] .head { grid-column: 1 / -1; padding: 0; justify-content: flex-start; gap: 0.8rem; }
+.photo { position: relative; aspect-ratio: 1 / 0.98; overflow: hidden; background: var(--back); }
+.photo img { object-fit: cover; }
+.bust { position: absolute; left: 8%; bottom: -1px; width: 84%; height: 90%; opacity: 0.75; }
+
+.name { flex: 1; padding: 1.1rem 1.1rem 1.3rem; }
+.name h3 { font-size: clamp(1.8rem, 2.5vw, 2.3rem); font-weight: 400; line-height: 0.98; text-transform: uppercase; text-wrap: balance; }
+.name p { margin-top: 0.45rem; color: var(--soft); font-size: 0.9rem; line-height: 1.4; }
+
+/* A badge swings a little when touched */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .badge:hover { animation: swing 1.1s ease-in-out; }
 }
-@media (max-width: 767px) { .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (prefers-reduced-motion: reduce) { .card img { transition: none; } }
+@keyframes swing { 20% { rotate: 2.2deg; } 45% { rotate: -1.5deg; } 70% { rotate: 0.8deg; } 88% { rotate: -0.3deg; } }
+
+@media (max-width: 1000px) { .strap { font-size: 1.15rem; padding: 0 0.8rem; } .strap span + span { display: none; } .strap::after { left: auto; right: 0.8rem; width: 40px; translate: 0 -50%; } }
+@media (max-width: 767px) {
+  .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strap { height: 44px; }
+  .name { padding: 0.9rem 0.8rem 1rem; }
+  .name p { font-size: 0.82rem; }
+}

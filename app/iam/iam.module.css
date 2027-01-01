@@ -1,33 +1,25 @@
 /* Same paper, ink, orange and edges as the home page */
 .root { --ink: #141413; --paper: #ecebe6; --accent: #e8741c; background: #0c0c0b; color: var(--ink); }
-.sheet {
-  --edge: max(76px, calc((100vw - 1320px) / 2)); /* 76px keeps the page clear of the side navbar */
-  --gap: 14px;
-  position: relative;
-  z-index: 1;
-  overflow: clip;
-  padding: clamp(2rem, 5vw, 3.2rem) var(--edge) 0;
-  border-radius: 28px 28px 0 0;
-  background: var(--paper);
-  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.45);
-}
-.section { margin-top: clamp(4rem, 7.5vw, 6.5rem); scroll-margin-top: 2rem; }
-.past { margin: clamp(4rem, 7.5vw, 6.5rem) calc(-1 * var(--edge)) 0; padding: clamp(3rem, 6vw, 5rem) var(--edge); background: #0c0c0b; color: var(--paper); }
-.past > section:first-child { margin-top: 0; }
+.sheets { --edge: max(76px, calc((100vw - 1320px) / 2)); --gap: 14px; --curve: 28px; position: relative; z-index: 1; overflow: clip; border-radius: 28px 28px 0 0; box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.45); } /* 76px keeps the page clear of the side navbar */
 
-.header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.8rem 2rem; margin-bottom: clamp(1.2rem, 2.4vw, 2rem); }
-.header h2, .title { margin: 0; font-size: clamp(3rem, 6.6vw, 6rem); font-weight: 400; line-height: 0.9; text-transform: uppercase; text-wrap: balance; }
-.header h2 i, .title i { color: #c2560c; font-style: normal; }
-.past i { color: var(--accent); }
+/* Every chapter is a sheet laid over the end of the one before, so each new part clearly starts */
+.sheet { position: relative; padding: clamp(3.4rem, 7vw, 6rem) var(--edge) calc(clamp(3.4rem, 7vw, 6rem) + var(--curve)); border-radius: var(--curve) var(--curve) 0 0; }
+.sheet + .sheet { margin-top: calc(-1 * var(--curve)); }
+.sheet:first-child { padding-top: clamp(2rem, 5vw, 3.2rem); }
+.paper { background: var(--paper); color: var(--ink); }
+.ink { background: #0c0c0b; color: var(--paper); }
 
-/* Tiles: the same three tones as the home page */
+.section { scroll-margin-top: clamp(1.5rem, 4vw, 3rem); }
+.section + .section { margin-top: clamp(4rem, 7.5vw, 6.5rem); }
+.header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.8rem 2rem; margin-bottom: clamp(1.4rem, 2.8vw, 2.4rem); }
+.header h2 { margin: 0; font-size: clamp(3.4rem, 7.6vw, 7rem); font-weight: 400; line-height: 0.88; text-transform: uppercase; text-wrap: balance; }
+.header h2 i { color: #c2560c; font-style: normal; }
+.ink .header h2 i { color: var(--accent); }
+.header p { margin: 0 0 0.3rem; max-width: 26em; font-size: 1rem; line-height: 1.5; }
+
 .tile { position: relative; overflow: hidden; border-radius: 20px; }
-.ink { background: var(--ink); color: #fff; }
-.light { background: #dcdad2; color: var(--ink); }
-.orange { background: var(--accent); color: var(--ink); }
-.past .ink { background: #1f1f1d; }
 
-/* Tiles rise into place as they come into view */
+/* Cards rise into place as they come into view */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
@@ -35,4 +27,7 @@
 }
 @keyframes rise { from { opacity: 0; translate: 0 44px; } }
 
-@media (max-width: 767px) { .sheet { --edge: 16px; --gap: 12px; padding-top: 76px; } } /* clears the menu button */
+@media (max-width: 767px) {
+  .sheets { --edge: 16px; --gap: 12px; }
+  .sheet:first-child { padding-top: 76px; } /* clears the menu button */
+}
