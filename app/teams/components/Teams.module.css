@@ -1,0 +1,151 @@
+.pageFade {
+  animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.holoLayer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.archiveBg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  filter: grayscale(1) contrast(1.08);
+  transform: rotate(5.5deg) scale(1.22);
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.holoRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(760px, 92vw);
+  height: min(760px, 92vw);
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.025) 45%,
+    transparent 72%
+  );
+  animation: holoPulse 10s ease-in-out infinite alternate;
+}
+
+.teamHeading {
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.mobileMembersEnter {
+  animation: mobileMembersReveal 500ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.mobileListEnter {
+  animation: mobileListFade 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes mobileMembersReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobileListFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes holoPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.owBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: linear-gradient(
+    to left,
+    rgba(5, 5, 5, 0.9) 0%,
+    rgba(5, 5, 5, 0.56) 26%,
+    rgba(5, 5, 5, 0.16) 54%,
+    transparent 78%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.owBackdropActive {
+  opacity: 1;
+}
+
+.owRail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 268px;
+  z-index: 40;
+  opacity: 0.72;
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.owRail:hover {
+  opacity: 1;
+}
+
+@media (max-width: 1023px) {
+  .owRail,
+  .owBackdrop {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageFade,
+  .holoRing,
+  .mobileMembersEnter,
+  .mobileListEnter {
+    animation: none;
+  }
+
+  .owRail,
+  .owBackdrop {
+    transition: none;
+  }
+}

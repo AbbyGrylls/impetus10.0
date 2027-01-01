@@ -1,3 +1,5 @@
+﻿import TeamsView from "./components/TeamsView";
+
 export default function TeamPage() {
-  return <main>Coming soon</main>;
+  return <TeamsView />;
 }
