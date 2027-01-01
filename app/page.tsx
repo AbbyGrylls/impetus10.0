@@ -1,12 +1,10 @@
-import ImpetusIntro from "@/components/ImpetusIntro/ImpetusIntro";
-import EventsPage from "@/app/events/page";
+import Highlights from "./components/home/Highlights/Highlights";
+import Intro from "./components/home/Intro/Intro";
 
 export default function Home() {
   return (
     <main>
-      <ImpetusIntro>
-        <div> </div>
-      </ImpetusIntro>
+      <Highlights hero={<Intro />} />
     </main>
   );
 }

@@ -1,0 +1,15 @@
+/* Sizes are in em, so the countdown scales with the title above it */
+.units { display: grid; grid-template-columns: repeat(4, 1fr); color: #151514; }
+.unit { display: flex; flex-direction: column; padding-left: 0.09em; border-left: max(1px, 0.008em) solid rgba(21, 21, 20, 0.4); }
+.unit:first-child { padding-left: 0; border-left: 0; }
+.value { display: flex; font-size: max(0.4em, 2.6rem); line-height: 1; }
+.value i { display: block; width: 0.39em; overflow: hidden; font-style: normal; }
+.value b { display: block; font-weight: 400; animation: tick 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.unit:last-child .value { color: #c2560c; }
+.units small { margin-top: 0.5em; font: 600 max(0.055em, 0.62rem) / 1 Inter, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+.message { margin: 0; font-size: max(0.24em, 1.5rem); font-weight: 400; line-height: 1.1; text-transform: uppercase; }
+.live { font-size: max(0.34em, 2.2rem); }
+.live b { display: inline-block; width: 0.4em; height: 0.4em; margin-right: 0.1em; border-radius: 50%; background: #e8741c; vertical-align: 0.12em; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes tick { from { translate: 0 60%; opacity: 0; } }
+@keyframes pulse { 50% { opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .value b, .live b { animation: none; } }
