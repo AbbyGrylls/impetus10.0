@@ -46,7 +46,7 @@
 .copy {
   display: flow-root;
   padding: 0 clamp(4px, 0.8vw, 16px);
-  font-size: calc(clamp(6px, 0.72vw, 14px) * var(--size));
+  font-size: calc(clamp(6px, max(0.72vw, 0.8vh), 14px) * var(--size)); /* vh: tall screens need enough text to fill the height */
   line-height: 1.12;
   text-align: justify;
   hyphens: auto;
@@ -93,27 +93,10 @@
   text-align: center;
 }
 
-.fade,
 .wear,
-.spot,
 .specks {
   position: absolute;
   inset: 0;
-}
-
-/* The paper bleaches from left to right, in patches rather than blur */
-.fade {
-  background:
-    radial-gradient(ellipse 14% 26% at 58% 18%, rgba(232, 231, 228, 0.6), transparent 75%),
-    radial-gradient(ellipse 18% 22% at 72% 76%, rgba(232, 231, 228, 0.55), transparent 75%),
-    radial-gradient(ellipse 10% 30% at 88% 52%, rgba(232, 231, 228, 0.6), transparent 75%),
-    linear-gradient(
-      93deg,
-      transparent 18%,
-      rgba(232, 231, 228, 0.18) 42%,
-      rgba(232, 231, 228, 0.48) 66%,
-      rgba(232, 231, 228, 0.74) 100%
-    );
 }
 
 .wear {
@@ -127,16 +110,6 @@
   width: 100%;
   height: 100%;
   fill: #1c1c1b;
-}
-
-/* White light falling on the top right corner */
-.spot {
-  background: radial-gradient(
-    ellipse 48% 62% at 91% 6%,
-    rgba(255, 255, 255, 0.97),
-    rgba(255, 255, 255, 0.72) 35%,
-    transparent 75%
-  );
 }
 
 .foldH,
