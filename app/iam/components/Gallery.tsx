@@ -1,50 +1,52 @@
-'use client'
+"use client";
 
-import React, { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { gothic } from "../../components/shared/fonts";
+import { PHOTOS } from "../data";
+import page from "../iam.module.css";
+import s from "./Gallery.module.css";
 
-const images = [
-  "https://www.theimpetus.site/_next/image?url=%2Fiam%2Fiam1.jpg&w=1920&q=75",
-  "https://www.theimpetus.site/_next/image?url=%2Fiam%2Fiam5.jpg&w=1920&q=75", // paste 2nd image link
-  "https://www.theimpetus.site/_next/image?url=%2Fiam%2Fiam3.jpg&w=1920&q=75", // paste 3rd image link
-  "https://www.theimpetus.site/_next/image?url=%2Fiam%2Fiam6.jpg&w=1920&q=75", // paste 4th image link
-].filter(Boolean)
+// A strip you can swipe, scroll or move with the arrows
+export default function Gallery() {
+  const strip = useRef<HTMLUListElement>(null);
+  const [at, setAt] = useState(0);
 
-const Gallery = () => {
-  const [index, setIndex] = useState(0)
-  const ref = useRef<HTMLDivElement>(null)
+  const show = (i: number) => {
+    const el = strip.current;
+    const slide = el?.children[(i + PHOTOS.length) % PHOTOS.length] as HTMLElement | undefined;
+    if (!el || !slide) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: slide.offsetLeft - (el.clientWidth - slide.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
+  };
 
-  // auto slide
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setIndex(i => (i + 1) % images.length)
-    }, 3500)
-    return () => clearInterval(timer)
-  }, [])
-
-  // expand on scroll
-  useEffect(() => {
-    const onScroll = () => {
-      const el = ref.current
-      if (!el) return
-      const top = el.getBoundingClientRect().top
-      const p = Math.min(Math.max(1 - top / window.innerHeight, 0), 1)
-      el.style.width = `${70 + 30 * p}%`
-      el.style.borderRadius = `${16 * (1 - p)}px`
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, true)
-    return () => window.removeEventListener('scroll', onScroll, true)
-  }, [])
+  // The current photo is the one nearest the middle
+  const track = () => {
+    const el = strip.current;
+    if (!el) return;
+    const middle = el.scrollLeft + el.clientWidth / 2;
+    const gaps = ([...el.children] as HTMLElement[]).map((c) => Math.abs(c.offsetLeft + c.offsetWidth / 2 - middle));
+    setAt(gaps.indexOf(Math.min(...gaps)));
+  };
 
   return (
-    <div id='iam-img' ref={ref}>
-      <div className='track' style={{ transform: `translateX(-${index * 100}%)` }}>
-        {images.map(src => (
-          <img key={src} src={src} alt="" />
+    <section className={`${page.section} ${s.band}`} aria-labelledby="iam-gallery">
+      <header className={page.header}>
+        <h2 id="iam-gallery" className={gothic.className}>From past meets<i>.</i></h2>
+        <div className={s.controls}>
+          <button aria-label="Previous photo" onClick={() => show(at - 1)}><ChevronLeft /></button>
+          <button aria-label="Next photo" onClick={() => show(at + 1)}><ChevronRight /></button>
+        </div>
+      </header>
+      <ul ref={strip} className={s.strip} onScroll={track} tabIndex={0} aria-label="Photos">
+        {PHOTOS.map(({ src, alt }, i) => (
+          <li key={src} data-current={i === at}>
+            <Image src={src} alt={alt} fill sizes="(max-width: 1100px) 100vw, 960px" />
+          </li>
         ))}
-      </div>
-    </div>
-  )
+      </ul>
+      <p className={s.caption} aria-live="polite"><span>{PHOTOS[at].alt}</span><span>{at + 1} of {PHOTOS.length}</span></p>
+    </section>
+  );
 }
-
-export default Gallery

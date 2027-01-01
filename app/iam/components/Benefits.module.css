@@ -1,0 +1,30 @@
+.sides { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.side { padding: clamp(1.4rem, 2.6vw, 2.4rem); }
+.industry { border-radius: 20px 0 0 20px; background: #141413; color: #fff; }
+.institution { border-radius: 0 20px 20px 0; background: #dcdad2; }
+.side h3 { display: flex; align-items: flex-end; min-height: clamp(190px, 19vw, 260px); margin: 0 0 1.6rem; font-size: clamp(2.6rem, 4.6vw, 4.2rem); font-weight: 400; line-height: 0.92; text-transform: uppercase; }
+.institution h3 { justify-content: flex-end; text-align: right; }
+
+.overlap { position: absolute; top: clamp(1.4rem, 2.6vw, 2.4rem); left: 50%; width: clamp(200px, 22vw, 300px); translate: -50% 0; fill: none; stroke: #fff; stroke-width: 1.6; }
+.overlap path { fill: #e8741c; stroke: none; }
+.overlap .right { stroke: #141413; }
+
+.side dl { margin: 0; }
+.side dl div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0.4rem 1.4rem; align-items: baseline; padding: 1.15rem 0; border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent); }
+.side dl div:last-child { padding-bottom: 0; }
+.side dt { font-size: clamp(1.5rem, 2vw, 1.8rem); line-height: 1.02; text-transform: uppercase; }
+.side dd { margin: 0; font-size: 0.92rem; line-height: 1.5; }
+.industry dt { color: #f0904a; }
+.industry dd { color: #d9d7cf; }
+.institution dt { color: #8f420a; }
+
+@media (max-width: 1000px) { .side dl div { grid-template-columns: minmax(0, 1fr); } }
+/* On phones the panels stack, so there is no seam to draw on */
+@media (max-width: 767px) {
+  .sides { grid-template-columns: minmax(0, 1fr); }
+  .industry { border-radius: 20px 20px 0 0; }
+  .institution { border-radius: 0 0 20px 20px; }
+  .institution h3 { justify-content: flex-start; text-align: left; }
+  .side h3 { min-height: 0; }
+  .overlap { display: none; }
+}
