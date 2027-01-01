@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { League_Gothic, Inter } from "next/font/google";
+import { ArrowUpRight } from "lucide-react";
+import { GearTrain, ClockFace, Overlap } from "./TileArt";
 import s from "./BentoStory.module.css";
 
 const gothic = League_Gothic({ subsets: ["latin"] });
@@ -24,37 +26,63 @@ const SLIDES = ["cad", "deathrace", "heato", "scrap", "iam1", "impetus", "inaug"
   .map((n) => `/highlights/${n}.webp`);
 const IMAGES = { tower: "/clock-tower.jpg", sme: "/sme-logo-white.png", iam: "/highlights/iampanel.webp" };
 
+// Only pictures that really load are shown. Until then each tile keeps its drawing.
+function useLoaded(sources) {
+  const key = sources.join("|");
+  const [ok, setOk] = useState([]);
+  useEffect(() => {
+    let live = true;
+    const list = key.split("|");
+    Promise.all(list.map((src) => new Promise((done) => {
+      const img = new Image();
+      img.fetchPriority = "low"; // the intro goes first
+      img.onload = () => done(true);
+      img.onerror = () => done(false);
+      img.src = src;
+    }))).then((loaded) => live && setOk(list.filter((_, i) => loaded[i])));
+    return () => { live = false; };
+  }, [key]);
+  return ok;
+}
+
 const Photo = ({ src, className = "" }) => (
   <div className={`${s.photo} ${className}`} style={{ backgroundImage: `url(${src})` }} aria-hidden="true" />
 );
 
-function Slideshow() {
+function Slideshow({ slides }) {
   const [i, setI] = useState(0);
+  const n = slides.length;
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setTimeout(() => setI((i + 1) % SLIDES.length), 3500);
+    if (n < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setTimeout(() => setI((i + 1) % n), 3500);
     return () => clearTimeout(id);
-  }, [i]);
-  const n = SLIDES.length;
+  }, [i, n]);
   return (
     <>
-      {[(i + n - 1) % n, i, (i + 1) % n].map((k) => (
-        <Photo key={SLIDES[k]} src={SLIDES[k]} className={k === i ? s.shown : s.hidden} />
+      {[...new Set([(i + n - 1) % n, i, (i + 1) % n])].map((k) => (
+        <Photo key={slides[k]} src={slides[k]} className={k === i ? s.shown : s.hidden} />
       ))}
-      <div className={s.bars}>
-        {SLIDES.map((src, k) => (
-          <button key={src} aria-label={`Show picture ${k + 1}`} aria-current={k === i} onClick={() => setI(k)} />
-        ))}
-      </div>
+      {n > 1 && (
+        <div className={s.bars}>
+          {slides.map((src, k) => (
+            <button key={src} aria-label={`Show picture ${k + 1}`} aria-current={k === i} onClick={() => setI(k)} />
+          ))}
+        </div>
+      )}
     </>
   );
 }
 
 // The whole tile is clickable through its link
-const More = ({ href, children }) => <a className={s.more} href={href} {...out}>{children} <span>↗</span></a>;
+const More = ({ href, children }) => (
+  <a className={s.more} href={href} {...out}><span>{children}</span><i><ArrowUpRight size={18} aria-hidden="true" /></i></a>
+);
 
 export default function BentoStory({ hero }) {
   const root = useRef(null);
+  const slides = useLoaded(SLIDES);
+  const photos = useLoaded(Object.values(IMAGES));
+  const has = (name) => photos.includes(IMAGES[name]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -115,49 +143,52 @@ export default function BentoStory({ hero }) {
         </header>
 
         <div className={s.grid}>
-          <article data-tile className={`${s.tile} ${s.banner}`}>
-            <Slideshow />
+          <article data-tile data-photo={slides.length > 0} className={`${s.tile} ${s.banner}`}>
+            {slides.length ? <Slideshow slides={slides} /> : <GearTrain className={s.art} />}
             <div className={s.info}>
               <p className={s.tag}>A look back</p>
-              <h3 className={`${s.big} ${gothic.className}`}>IMPETUS 9.0</h3>
+              <h3 className={gothic.className}>IMPETUS 9.0</h3>
               <More href={LINKS.gallery}>Open the gallery</More>
             </div>
             {LINKS.aftermovie && <a className={s.watch} href={LINKS.aftermovie} {...out}>▶ Watch aftermovie</a>}
           </article>
 
-          <article data-tile className={`${s.tile} ${s.tower}`}>
-            <Photo src={IMAGES.tower} />
+          <article data-tile data-photo={has("tower")} className={`${s.tile} ${s.light} ${s.tower}`}>
+            {has("tower") ? <Photo src={IMAGES.tower} /> : <ClockFace className={s.art} />}
             <div className={s.info}>
               <p className={s.tag}>Est. 1856</p>
-              <h3>IIEST, Shibpur</h3>
+              <h3 className={gothic.className}>IIEST, Shibpur</h3>
               <p>India’s second oldest engineering college, now an Institute of National Importance.</p>
               <More href={LINKS.college}>Official website</More>
             </div>
           </article>
 
           <article data-tile className={`${s.tile} ${s.sme}`}>
-            <Photo src={IMAGES.sme} className={s.logo} />
+            {has("sme") ? <Photo src={IMAGES.sme} className={s.logo} /> : <b className={`${s.letters} ${gothic.className}`} aria-hidden="true">SME</b>}
             <div className={s.info}>
-              <h3>Society of Mechanical Engineers</h3>
+              <p className={s.tag}>Who we are</p>
+              <h3 className={gothic.className}>Society of Mechanical Engineers</h3>
               <More href={LINKS.sme}>About us</More>
             </div>
           </article>
 
-          <article data-tile className={`${s.tile} ${s.iam}`}>
-            <Photo src={IMAGES.iam} />
+          <article data-tile data-photo={has("iam")} className={`${s.tile} ${s.light} ${s.iam}`}>
+            {has("iam") ? <Photo src={IMAGES.iam} /> : <Overlap className={s.art} />}
             <div className={s.info}>
               <p className={s.tag}>Flagship event</p>
-              <h3>Industry Academia Meet</h3>
+              <h3 className={gothic.className}>Industry Academia Meet</h3>
               <More href={LINKS.iam}>Visit IAM</More>
             </div>
           </article>
 
-          <a data-tile className={`${s.tile} ${s.collab}`} href={LINKS.collaborate} {...out}>
-            <p className={s.invite}>Sponsorship is open</p>
-            <span className={gothic.className}>Put your brand in front of 3,000+ engineers</span>
-            <p className={s.perks}>Meet talent · Showcase products · Back student innovation</p>
-            <b>Become a sponsor ↗</b>
-          </a>
+          <article data-tile className={`${s.tile} ${s.collab}`}>
+            <div className={s.info}>
+              <p className={s.tag}>Sponsorship is open</p>
+              <h3 className={gothic.className}>Put your brand in front of 3,000+ engineers</h3>
+              <p className={s.perks}>Meet talent · Showcase products · Back student innovation</p>
+              <More href={LINKS.collaborate}>Become a sponsor</More>
+            </div>
+          </article>
         </div>
       </section>
     </div>
