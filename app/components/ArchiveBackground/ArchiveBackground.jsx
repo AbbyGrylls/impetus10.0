@@ -65,7 +65,6 @@ export default function ArchiveBackground({ veil = 0.12, className = "" }) {
             </div>
           ))}
         </div>
-        <div className={styles.fade} />
         <div className={styles.wear} />
         <svg className={styles.specks}>
           {specks.map((k, i) => (
@@ -74,7 +73,6 @@ export default function ArchiveBackground({ veil = 0.12, className = "" }) {
         </svg>
         <div className={styles.foldH} />
         <div className={styles.foldV} />
-        <div className={styles.spot} />
       </div>
       <div className={styles.grain} />
       <div className={styles.flicker} />

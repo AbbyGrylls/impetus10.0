@@ -41,33 +41,33 @@
   align-items: center;
   justify-content: center;
   height: 100%;
+  box-sizing: border-box;
+  padding-top: 74px; /* centre in the space below the top bar */
 }
 
+/* Calm paper directly behind the title card, same strength on every side */
 .patch {
   position: absolute;
-  inset: 6% -4% 2%;
-  background: radial-gradient(closest-side,
-    rgba(240, 239, 235, 0.98) 48%,
-    rgba(240, 239, 235, 0.86) 68%,
-    rgba(240, 239, 235, 0.4) 86%,
-    transparent);
+  z-index: -1;
+  inset: -0.22em -0.3em;
+  border-radius: 0.3em;
+  background: rgba(240, 239, 235, 0.95);
+  filter: blur(0.13em);
 }
-.hero .controls { top: 96px; } /* keeps the test buttons below the taller bar */
 
 .title {
   position: relative;
   margin: 0;
-  font-size: min(15vw, 15rem); /* overall title size */
+  font-size: 1em; /* set by --t on .lockup */
   font-weight: 400;
   line-height: 1.1;
   white-space: nowrap;
 }
 
 /* IMPETUS, with fine worn-ink flecks */
-/* IMPETUS: full-word wear with wider spacing + 5-10% extra whiteness */
 .title > [data-word] {
   display: inline-block;
-  --wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='180' viewBox='0 0 520 180'%3E%3Cdefs%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.34' numOctaves='2' seed='13'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 16 -11.9'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='520' height='180' fill='%23fff'/%3E%3Crect width='520' height='180' fill='%23000' opacity='0.08'/%3E%3Crect width='520' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='180' viewBox='0 0 520 180'%3E%3Cdefs%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.34' numOctaves='2' seed='13'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 16 -11.9'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='520' height='180' fill='%23fff'/%3E%3Crect width='520' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   -webkit-mask-image: var(--wear);
   mask-image: var(--wear);
   -webkit-mask-mode: luminance;
@@ -76,7 +76,6 @@
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  opacity: 0.92; /* subtle extra lift over the paper */
 }
 /* Edition number: its left edge sits on the S, so it slides in under it */
 .title > .slot {
@@ -85,7 +84,7 @@
   display: inline-flex;
   overflow: hidden;
 }
-.title > .slot > span { padding-left: 50px; } /* space between IMPETUS and the number */
+.title > .slot > span { padding-left: 0.2em; } /* space between IMPETUS and the number */
 
 /* The X is clipped exactly at the S, so it comes out from the letter itself */
 .xWrap {
@@ -133,13 +132,22 @@
 /* No jitter while the camera zooms */
 .hero[data-zooming] .screen { animation-play-state: paused; }
 
-/* ---- Title card: sponsor and dates above, department below, timer at the foot ---- */
-.title { font-size: min(14vw, 14rem, 30svh); }
-.lockup { position: relative; display: flex; flex-direction: column; align-items: stretch; width: max-content; text-align: center; }
-.meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding: 0 0.3em; font-family: Georgia, serif; text-align: left; }
-.meta p { margin: 0; font-weight: 700; font-size: clamp(0.75rem, 1.7vw, 1.5rem); text-transform: uppercase; }
-.meta small { display: block; color: #a4520f; font-size: 0.6em; letter-spacing: 0.28em; }
-.meta .dates { margin-right: clamp(0.5rem, 4vw, 4rem); text-align: right; }
-.dept { margin: 0; padding-top: 0.5rem; border-top: 3px double #151514; font: 700 clamp(0.6rem, 1.4vw, 1.15rem) Georgia, serif; letter-spacing: 0.1em; text-transform: uppercase; }
-.after.dock { position: absolute; left: 0; right: 0; bottom: max(2.5svh, env(safe-area-inset-bottom)); }
-.controls { top: 76px; bottom: auto; }
+/* ---- Title card: everything is sized from --t, so the composition scales as one piece ---- */
+.lockup { --t: min(17vw, 20rem, 34svh); position: relative; z-index: 0; width: max-content; font-size: var(--t); }
+.meta { margin: 0; font-size: max(0.145em, 1.2rem); line-height: 1; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+.meta small { display: block; margin-bottom: 0.45em; color: #a4520f; font: 600 max(0.42em, 0.62rem) / 1 Inter, system-ui, sans-serif; letter-spacing: 0.16em; }
+.after.sponsor { padding-left: 0.2em; text-align: left; }
+.foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 0.06em; }
+.clock { width: 2.72em; padding-left: 0.03em; text-align: left; }
+.dates { font-size: max(0.24em, 1.3rem); text-align: right; }
+.dates small { font-size: max(0.255em, 0.62rem); }
+.controls { top: 90px; bottom: auto; }
+
+@media (max-width: 767px) {
+  .front { padding-top: 64px; }
+  .lockup { --t: min(17.6vw, 30svh); }
+  .title > .slot > span { padding-left: 0.1em; }
+  /* Too narrow to sit beside the tail: the countdown takes the full width below it */
+  .foot { flex-direction: column-reverse; align-items: stretch; gap: 2rem; }
+  .clock { width: 100%; }
+}

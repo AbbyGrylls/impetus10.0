@@ -8,7 +8,9 @@ import s from "./Chrome.module.css";
 
 const gothic = League_Gothic({ subsets: ["latin"] });
 const sans = Inter({ subsets: ["latin"] });
-const LOGOS = [["SME", "/sme-logo.png"], ["IIEST Shibpur", "/iiest-logo.png"]];
+// Hidden until the files are in public/. Then use:
+// [["SME", "/sme-logo.png"], ["IIEST Shibpur", "/iiest-logo.png"]]
+const LOGOS = [];
 
 export default function TopBar() {
   const path = usePathname();
@@ -34,7 +36,7 @@ export default function TopBar() {
     <header ref={bar} className={`${s.top} ${sans.className}`}>
       <div className={s.brand}>
         <b className={gothic.className}>IMPETUS <i>10.0</i></b>
-        <small>Department of Mechanical Engineering</small>
+        <p><span>Department of Mechanical Engineering</span><span>IIEST Shibpur</span></p>
       </div>
       <div className={s.logos}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
