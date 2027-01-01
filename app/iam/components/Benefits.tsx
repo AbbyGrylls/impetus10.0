@@ -1,7 +1,21 @@
 import { gothic } from "../../components/shared/fonts";
-import { INDUSTRY, INSTITUTION } from "../data";
 import page from "../iam.module.css";
 import s from "./Benefits.module.css";
+
+const INDUSTRY = [
+  ["Innovative solutions", "Addressing technical challenges through collaborative projects and expert consultancy services."],
+  ["Research excellence", "Showcasing practical solutions with in-depth studies and research publications by esteemed academicians."],
+  ["Streamlined hiring", "Implementing innovative and time-efficient strategies to optimize the hiring process."],
+  ["Collaborative engagement", "Fostering active interactions between industries and scholars to collectively tackle challenges."],
+  ["Networking opportunities", "Building valuable connections with distinguished delegates from various industries and research institutes."],
+];
+const INSTITUTION = [
+  ["Strategic networking", "Engage with key industry officials and HR leaders, fostering connections that drive impactful collaborations."],
+  ["Hiring trends insight", "Access cutting-edge knowledge on foundational principles and emerging trends in campus recruitment."],
+  ["Technical excellence", "Witness demonstrations of exceptional technical prowess and success stories that highlight institutional achievements."],
+  ["Future-ready engineers", "Partner with institutions dedicated to shaping industry-ready engineers for seamless recruitment integration."],
+  ["Synergistic ecosystem", "Contribute to cultivating a collaborative ecosystem that benefits students, academic institutions, and corporate stakeholders alike."],
+];
 
 const SIDES = [
   { title: "For the industry", points: INDUSTRY, tone: s.industry },

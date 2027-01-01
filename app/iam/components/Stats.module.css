@@ -1,10 +1,28 @@
-.stats { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2.5rem clamp(2rem, 5vw, 5rem); }
-.stats dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
-.stats dl div { display: flex; flex-direction: column-reverse; }
-.stats dt { margin-top: 0.8rem; font-size: 0.92rem; font-weight: 600; line-height: 1; }
-.stats dd { margin: 0; font-size: clamp(4.5rem, 9vw, 8rem); line-height: 0.85; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(250px, auto) minmax(230px, auto); gap: var(--gap); }
+.grid p { margin: 0; }
+.hours { grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(1.3rem, 2.2vw, 1.9rem); font-size: 0.95rem; }
+.dial { width: min(100%, 320px); margin: 0 auto; }
+.grid b { display: block; margin-bottom: 0.5rem; font-size: clamp(4.4rem, 7vw, 6.4rem); font-weight: 400; line-height: 0.85; text-transform: uppercase; }
 
-/* The countdown scales with this font size. The min-height holds its place until it starts */
-.countdown { display: flex; flex-direction: column; justify-content: center; min-height: 148px; padding: 1.5rem clamp(1.2rem, 2.2vw, 2rem); border-radius: 20px; background: #dcdad2; font-size: clamp(7.4rem, 14vw, 12.5rem); }
+.count { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; padding: clamp(1.3rem, 2.2vw, 1.9rem); font-size: clamp(7.4rem, 20vw, 18rem); }
+.count h2 { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+/* On orange everything is ink, the seconds included */
+.count [role="timer"] > div:last-child > span { color: var(--ink); }
+.count p b { display: inline-block; margin-bottom: 0; background: var(--ink); }
 
-@media (max-width: 1000px) { .stats { grid-template-columns: minmax(0, 1fr); } }
+.fact { display: flex; align-items: flex-end; padding: clamp(1.3rem, 2.2vw, 1.9rem); font-size: 0.95rem; font-weight: 600; }
+.art { position: absolute; top: clamp(1.3rem, 2.2vw, 1.9rem); right: clamp(1.3rem, 2.2vw, 1.9rem); width: min(50%, 210px); max-height: calc(100% - 2 * clamp(1.3rem, 2.2vw, 1.9rem)); }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+  .count { order: -1; min-height: 210px; }
+  .hours { grid-column: span 2; grid-row: auto; flex-direction: row-reverse; align-items: flex-end; }
+  .dial { width: 44%; max-width: 260px; margin: 0; }
+  .fact { min-height: 210px; }
+}
+@media (max-width: 767px) {
+  .hours b { font-size: 3.6rem; }
+  .fact { min-height: 190px; }
+  .fact .art { width: 60%; max-height: 76px; }
+  .count { gap: 1.6rem; min-height: 0; }
+}
