@@ -1,4 +1,5 @@
 import { gothic } from "../../components/shared/fonts";
+import { Dial, Hall } from "./Art";
 import s from "./Overview.module.css";
 
 const ATTENDEES = "TBA"; // put the expected number here
@@ -7,12 +8,6 @@ const AIMS = [
   ["Interactive engagement", "Open, direct conversation between industry leaders, academicians and students."],
   ["Expert-led insights", "Panels and scenario-based discussions that show what industry and academia need."],
   ["Practices for future growth", "New ways of working, so participants can keep pace as industry changes."],
-];
-const FACTS = [
-  ["9 AM to 6 PM", "Sunday, 14 February 2027"],
-  ["Institute Hall", "I-Hall, IIEST Shibpur"],
-  ["8+", "Speakers"],
-  [ATTENDEES, "Attendees"],
 ];
 
 // What the meet is for, and the facts of the day under it
@@ -31,9 +26,18 @@ export default function Overview() {
         </dl>
       </div>
       <dl className={s.facts}>
-        {FACTS.map(([value, label]) => (
-          <div key={label}><dt>{label}</dt><dd className={gothic.className}>{value}</dd></div>
-        ))}
+        <div className={s.main}>
+          <Dial className={s.art} />
+          <dt>Sunday, 14 February 2027</dt>
+          <dd className={gothic.className}>9 AM to 6 PM</dd>
+        </div>
+        <div className={s.main}>
+          <Hall className={s.art} />
+          <dt>Institute Hall, IIEST Shibpur</dt>
+          <dd className={gothic.className}>I-Hall</dd>
+        </div>
+        <div><dt>Speakers</dt><dd className={gothic.className}>8+</dd></div>
+        <div><dt>Attendees</dt><dd className={gothic.className}>{ATTENDEES}</dd></div>
       </dl>
     </section>
   );

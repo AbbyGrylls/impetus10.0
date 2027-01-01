@@ -3,14 +3,32 @@
 .photo img { object-fit: cover; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .grid li:hover img { transform: scale(1.03); }
 .photo svg { display: block; width: 100%; height: 100%; fill: #3d3c37; }
-.grid h3 { margin: 1.1rem 0 0; font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
+.words { padding-top: 0.9rem; }
+.grid h3 { margin: 0; font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
 .grid p { margin: 0.25rem 0 0; color: #b9b7ae; font-size: 0.92rem; line-height: 1.45; }
 .grid .edition { color: #f0904a; }
 
+/* Computers: the title takes half the screen and each row of speakers the other half.
+   So the section opens on the title and one row, and one row further down shows exactly two */
+@media (min-width: 1001px) {
+  .speakers { --half: max(50svh, 290px); margin-top: 0 !important; scroll-margin-top: 0; scroll-snap-align: start; }
+  .head { flex-wrap: nowrap; height: var(--half); margin: 0; padding-bottom: 1.4rem; }
+  .head h2 { font-size: min(28svh, 13vw, 17rem); white-space: nowrap; }
+  .head p { max-width: 19em; text-wrap: balance; }
+  .grid { grid-auto-rows: var(--half); row-gap: 0; scroll-snap-align: start; }
+  .grid li { display: flex; flex-direction: column; padding: 14px 0 10px; }
+  .photo { flex: 1; min-height: 0; aspect-ratio: auto; }
+  .photo img { object-position: 50% 20%; }
+  /* room for a two-line designation (and the edition, when used), so photos stay level */
+  .words { min-height: 5.3rem; }
+  .grid:has(.edition) .words { min-height: 6.9rem; }
+  html:has(.speakers) { scroll-snap-type: y proximity; } /* settles on those two views when near them */
+}
 @media (max-width: 767px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo { border-radius: 12px; }
-  .grid h3 { margin-top: 0.8rem; font-size: 1.05rem; }
+  .words { padding-top: 0.8rem; }
+  .grid h3 { font-size: 1.05rem; }
   .grid p { font-size: 0.85rem; }
 }
 @media (prefers-reduced-motion: reduce) { .photo img { transition: none; } }
