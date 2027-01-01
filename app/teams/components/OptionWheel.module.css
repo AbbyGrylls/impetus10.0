@@ -15,6 +15,11 @@
   outline: none;
 }
 
+.optionWheel:focus-visible {
+  outline: 2px solid var(--ow-active-color);
+  outline-offset: -8px;
+}
+
 .optionWheelDragging {
   cursor: grabbing;
 }
@@ -28,12 +33,11 @@
   word-wrap: break-word;
   overflow-wrap: break-word;
   text-align: left;
-  font-family: var(--font-sans, "Space Grotesk"), sans-serif;
   font-size: var(--ow-font-size);
-  line-height: 1.25;
+  line-height: 1;
   font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   transform-origin: left center;
   cursor: pointer;
   will-change: transform, opacity, filter;
@@ -47,18 +51,21 @@
   transform-origin: right center;
 }
 
-.selected {
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
-}
-
 .label {
   display: inline-block;
   transition:
     transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 260ms cubic-bezier(0.16, 1, 0.3, 1),
-    text-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    color 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: left center;
+}
+
+.right .label {
+  transform-origin: right center;
+}
+
+/* The heading face has one weight, so the team in view is marked by size */
+.selected .label {
+  transform: scale(1.2);
 }
 
 .item:hover {
@@ -66,13 +73,12 @@
   filter: none !important;
 }
 
-.item:hover .label {
-  color: #ffffff;
+.item:not(.selected):hover .label {
+  color: var(--ow-active-color);
   transform: translateX(-6px);
-  text-shadow: 0 0 18px rgba(255, 255, 255, 0.42);
 }
 
-.optionWheel:not(.right) .item:hover .label {
+.optionWheel:not(.right) .item:not(.selected):hover .label {
   transform: translateX(6px);
 }
 

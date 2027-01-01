@@ -9,14 +9,13 @@ import {
   useState,
   type MouseEvent,
 } from "react";
-import { Anton } from "next/font/google";
+import { ChevronRight, ChevronUp } from "lucide-react";
+import { gothic, sans } from "../../components/shared/fonts";
+import page from "../../iam/iam.module.css"; // the sheets, colours and headings of the IAM page
 import { teamsData, type Team } from "../data/teamsData";
 import TeamRow from "./TeamRow";
 import OptionWheel from "./OptionWheel";
-import ArchiveBackground from "./ArchiveBackground";
 import styles from "./Teams.module.css";
-
-const anton = Anton({ subsets: ["latin"], weight: "400" });
 
 function isLeaderPost(post: string): boolean {
   const normalized = post.trim().toLowerCase();
@@ -28,24 +27,27 @@ function isLeaderPost(post: string): boolean {
   );
 }
 
-function renderTeamRows(team: Team, dividerClassName: string) {
+// Leads first, a hairline, then the executives
+function TeamRows({ team }: { team: Team }) {
   const leaders = team.members.filter((m) => isLeaderPost(m.post));
   const executives = team.members.filter((m) => !isLeaderPost(m.post));
-  const hasBothRows = leaders.length > 0 && executives.length > 0;
 
   return (
-    <>
-      {leaders.length > 0 && <TeamRow members={leaders} />}
+    <div className={styles.rows}>
+      <TeamRow members={leaders} />
+      <TeamRow members={executives} />
+    </div>
+  );
+}
 
-      {hasBothRows && (
-        <div
-          aria-hidden="true"
-          className={`${dividerClassName} h-px w-full bg-gradient-to-r from-white/22 via-white/12 to-transparent`}
-        />
-      )}
-
-      {executives.length > 0 && <TeamRow members={executives} />}
-    </>
+function Title() {
+  return (
+    <header className={`${page.sheet} ${page.ink} ${styles.title}`}>
+      <h1 className={gothic.className}>
+        Meet the team<i>.</i>
+      </h1>
+      <p>The students who plan, build and run IMPETUS.</p>
+    </header>
   );
 }
 
@@ -60,7 +62,6 @@ export default function TeamsView() {
   const [mobileSelectedSlug, setMobileSelectedSlug] = useState<string | null>(
     null
   );
-  const [wheelHovered, setWheelHovered] = useState(false);
 
   const teamNames = useMemo(
     () => teamsList.map((team) => team.teamName),
@@ -192,7 +193,7 @@ export default function TeamsView() {
 
     const targetTop = Math.max(
       0,
-      target.getBoundingClientRect().top + window.scrollY - 36
+      target.getBoundingClientRect().top + window.scrollY
     );
     const distance = Math.abs(targetTop - window.scrollY);
     const lockMs = Math.min(1800, Math.max(700, distance * 0.45 + 350));
@@ -221,170 +222,108 @@ export default function TeamsView() {
   );
 
   return (
-    <div
-      className={`${styles.pageFade} relative min-h-screen bg-[#050505] text-white overflow-x-clip`}
-    >
-      <div aria-hidden="true" className={styles.holoLayer}>
-        <div className={styles.archiveBg}>
-          <ArchiveBackground veil={0.12} />
-        </div>
-        <div className={styles.holoRing} />
-      </div>
-
-      {/* MOBILE / TABLET (< lg) */}
-      <main className="lg:hidden relative z-10 w-full px-5 sm:px-8 md:pl-20 pt-[10px] md:pt-8 pb-20">
-        <header className="h-11 md:h-auto flex items-center justify-center md:justify-start mb-4 md:mb-6">
-          <h1
-            className={`${anton.className} ${styles.teamHeading} text-xl sm:text-2xl md:text-4xl uppercase text-white tracking-[0.06em]`}
-          >
-            Meet the Team
-          </h1>
-        </header>
-
-        {!mobileSelectedTeam ? (
-          <div key="mobile-team-list" className={styles.mobileListEnter}>
-            {teamsList.map((team) => (
-              <button
-                key={team.slug}
-                type="button"
-                onClick={(e) => handleMobileSelectTeam(team.slug, e)}
-                className="group w-full py-4 sm:py-5 border-b border-white/12 flex items-center justify-between gap-4 text-left cursor-pointer"
-              >
-                <span
-                  data-team-label
-                  className={`${anton.className} ${styles.teamHeading} text-2xl sm:text-3xl uppercase text-white/90 group-hover:text-white transition-colors duration-200`}
+    <div className={`${page.root} ${sans.className} ${styles.root}`}>
+      {/* PHONE / TABLET (< lg): a list of teams that opens one at a time */}
+      <main className={`${page.sheets} lg:hidden`}>
+        <Title />
+        <div className={`${page.sheet} ${page.paper} ${styles.small}`}>
+          {!mobileSelectedTeam ? (
+            <div key="mobile-team-list" className={styles.mobileListEnter}>
+              {teamsList.map((team) => (
+                <button
+                  key={team.slug}
+                  type="button"
+                  onClick={(e) => handleMobileSelectTeam(team.slug, e)}
+                  className={styles.entry}
                 >
-                  {team.teamName}
-                </span>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="text-white/45 group-hover:text-white shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                >
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </button>
-            ))}
-          </div>
-        ) : (
-          <section
-            key={mobileSelectedTeam.slug}
-            aria-label={mobileSelectedTeam.teamName}
-          >
-            <button
-              type="button"
-              onClick={handleMobileBackToList}
-              aria-expanded={true}
-              aria-label={`Close ${mobileSelectedTeam.teamName} and show all teams`}
-              className="group w-full pb-4 mb-5 border-b border-white/15 flex items-center justify-between gap-3 text-left cursor-pointer"
+                  <span data-team-label className={gothic.className}>
+                    {team.teamName}
+                  </span>
+                  <i><ChevronRight size={18} aria-hidden="true" /></i>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <section
+              key={mobileSelectedTeam.slug}
+              aria-label={mobileSelectedTeam.teamName}
             >
-              <h2
-                ref={mobileHeadingRef}
-                className={`${anton.className} ${styles.teamHeading} text-2xl sm:text-3xl uppercase text-white will-change-transform`}
+              <button
+                type="button"
+                onClick={handleMobileBackToList}
+                aria-expanded={true}
+                aria-label={`Close ${mobileSelectedTeam.teamName} and show all teams`}
+                className={`${styles.entry} ${styles.open}`}
               >
-                {mobileSelectedTeam.teamName}
-              </h2>
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="text-white/65 group-hover:text-white shrink-0 transition-transform duration-300"
-              >
-                <path d="m18 15-6-6-6 6" />
-              </svg>
-            </button>
+                <h2 ref={mobileHeadingRef} className={gothic.className}>
+                  {mobileSelectedTeam.teamName}
+                </h2>
+                <i><ChevronUp size={18} aria-hidden="true" /></i>
+              </button>
+              <div className={styles.mobileMembersEnter}>
+                <TeamRows team={mobileSelectedTeam} />
+              </div>
+            </section>
+          )}
+        </div>
+      </main>
 
-            <div className={styles.mobileMembersEnter}>
-              {renderTeamRows(mobileSelectedTeam, "my-4")}
+      {/* DESKTOP (>= lg): every team is a sheet, paper and ink in turn */}
+      <main className={`${page.sheets} hidden lg:block`}>
+        <Title />
+        {teamsList.map((team, idx) => (
+          <section
+            key={team.slug}
+            id={team.slug}
+            ref={(el) => {
+              sectionRefs.current[idx] = el;
+            }}
+            aria-label={team.teamName}
+            className={`${page.sheet} ${idx % 2 ? page.ink : page.paper}`}
+          >
+            <div className={styles.beside}>
+              <header className={page.header}>
+                <h2 className={gothic.className}>
+                  {team.teamName}<i>.</i>
+                </h2>
+              </header>
+              <TeamRows team={team} />
             </div>
           </section>
-        )}
+        ))}
       </main>
 
-      {/* DESKTOP (>= lg) */}
-      <main className="hidden lg:block relative z-10 w-[calc(100%-268px)] ml-0 mr-auto pl-20 xl:pl-24 pr-4 pt-8 pb-36">
-        <header className="pb-4 mb-8 border-b border-white/20">
-          <h1
-            className={`${anton.className} ${styles.teamHeading} text-5xl xl:text-6xl uppercase text-white tracking-[0.04em]`}
-          >
-            Meet the Team
-          </h1>
-        </header>
-
-        <div className="w-full">
-          {teamsList.map((team, idx) => (
-            <section
-              key={team.slug}
-              id={team.slug}
-              data-team-index={idx}
-              ref={(el) => {
-                sectionRefs.current[idx] = el;
-              }}
-              aria-label={team.teamName}
-              className="scroll-mt-9 pt-12 pb-14 first:pt-0 border-b border-white/15 last:border-b-0"
-            >
-              <h2
-                className={`${anton.className} ${styles.teamHeading} text-3xl xl:text-4xl uppercase text-white/95 mb-6`}
-              >
-                {team.teamName}
-              </h2>
-
-              <div>{renderTeamRows(team, "my-7")}</div>
-            </section>
-          ))}
-        </div>
-      </main>
-
-      <div
-        aria-hidden="true"
-        className={`${styles.owBackdrop}${wheelHovered ? ` ${styles.owBackdropActive}` : ""}`}
-      />
-
-      <aside
-        aria-label="Team selector wheel"
-        onPointerEnter={() => setWheelHovered(true)}
-        onPointerLeave={() => {
-          cancelHoverScroll();
-          setWheelHovered(false);
-        }}
-        className={styles.owRail}
-      >
-        <OptionWheel
-          items={teamNames}
-          defaultSelected={0}
-          selectedIndex={activeTeamIndex}
-          textColor="#c8c8d2"
-          activeColor="#ffffff"
-          side="right"
-          fontSize={0.82}
-          spacing={3.35}
-          curve={0.68}
-          tilt={6}
-          blur={0.45}
-          fade={0.1}
-          minOpacity={0.46}
-          smoothing={220}
-          inset={34}
-          loop
-          draggable
-          onHoverItem={handleWheelHoverItem}
-          onLeaveItem={cancelHoverScroll}
-          onSelectItem={handleWheelPick}
-        />
-      </aside>
+      <div className={styles.owTrack}>
+        <aside
+          aria-label="Team selector wheel"
+          onPointerLeave={cancelHoverScroll}
+          className={`${styles.owRail} ${gothic.className}`}
+        >
+          {/* White on purpose: .owRail blends it into ink on paper and paper on ink */}
+          <OptionWheel
+            items={teamNames}
+            defaultSelected={0}
+            selectedIndex={activeTeamIndex}
+            textColor="#ffffff"
+            activeColor="#ffffff"
+            side="right"
+            fontSize={1.3}
+            spacing={2.5}
+            curve={0.68}
+            tilt={6}
+            blur={0}
+            fade={0.1}
+            minOpacity={0.62}
+            smoothing={220}
+            inset={34}
+            loop
+            draggable
+            onHoverItem={handleWheelHoverItem}
+            onLeaveItem={cancelHoverScroll}
+            onSelectItem={handleWheelPick}
+          />
+        </aside>
+      </div>
     </div>
   );
 }
