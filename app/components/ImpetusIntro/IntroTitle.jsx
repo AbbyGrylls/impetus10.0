@@ -1,3 +1,4 @@
+import { X_SHAPE } from "./xShape";
 import s from "./ImpetusIntro.module.css";
 
 export default function IntroTitle({ fontClass, metaClass, children }) {
@@ -16,7 +17,7 @@ export default function IntroTitle({ fontClass, metaClass, children }) {
                 <path data-slash className={s.slash} pathLength="1" strokeWidth="140" d="M30 950L715 378" />
                 <path data-slash className={s.slash} pathLength="1" strokeWidth="270" d="M150 500L590 830" />
               </mask>
-            <path mask="url(#x-slashes)" d="M488 492L363 620L360 619L305 555L203 555L204 558L237 593L309 664L65 911L95 885L337 665L337 662L260 582L259 578L301 577L357 627L363 630ZM671 405L400 664L400 668L480 750L479 751L437 753L375 699L217 858L375 710L433 775L534 775L530 769L429 668L429 665Z" />
+            <path mask="url(#x-slashes)" d={X_SHAPE} />
           </svg>
         </span>
       </h1>

@@ -7,7 +7,7 @@ import { SPEED, THROW, FLIGHT, FROM, TILT, OFFSET, TENTH, TENTH_TILT, PUSH, PUSH
 
 const LANDED = 0.9; // size of the tenth paper on the desk, before the camera moves in
 
-export default function useIntroTimeline(root, timeline) {
+export default function useIntroTimeline(root) {
   useEffect(() => {
     let cancelled = false;
     const el = root.current;
@@ -45,7 +45,6 @@ export default function useIntroTimeline(root, timeline) {
         paused: true,
         onComplete: () => {
           gsap.set([...papers, ...both], { willChange: "auto" });
-          gsap.set(q("[data-skip]"), { display: "none" });
           if (!still) columns.forEach((a) => a.play());
           el.dataset.done = "true"; // unlocks scrolling and brings in the bars
           try { sessionStorage.setItem(SEEN, "1"); } catch { }
@@ -95,7 +94,6 @@ export default function useIntroTimeline(root, timeline) {
       onResize = () => { if (tl.progress() === 1) gsap.set(tenth, { scale: cover() }); };
       window.addEventListener("resize", onResize);
 
-      timeline.current = tl;
       if (seen || still) {
         tl.progress(1);
         return;
@@ -129,5 +127,5 @@ export default function useIntroTimeline(root, timeline) {
       ctx.revert();
       columns.forEach((a) => a.play());
     };
-  }, [root, timeline]);
+  }, [root]);
 }

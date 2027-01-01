@@ -1,6 +1,7 @@
 import "./globals.css";
 import Navbar from "./components/Chrome/Navbar";
 import TopBar from "./components/Chrome/TopBar";
+import Footer from "./components/Footer/Footer";
 
 export const metadata = {
   title: "IMPETUS X | 10th Edition",
@@ -14,6 +15,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navbar />
         <TopBar />
         {children}
+        <Footer />
       </body>
     </html>
   );

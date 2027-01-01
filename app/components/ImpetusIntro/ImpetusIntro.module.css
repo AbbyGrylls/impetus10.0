@@ -105,8 +105,6 @@
 .bar { width: clamp(120px, 20svh, 200px); height: 2px; margin-top: 0.5rem; background: rgba(255, 255, 255, 0.16); }
 .bar span { display: block; height: 100%; background: #e8741c; transform: scaleX(0); transform-origin: left; }
 
-.controls { position: absolute; right: 1rem; bottom: 1rem; display: flex; gap: 0.5rem; }
-.controls button { padding: 0.5rem 1rem; border: 1px solid #fff; background: #111; color: #fff; cursor: pointer; }
 
 /* The paper texture only jitters once everything has settled */
 .hero:not([data-done]) .screen { animation-play-state: paused; }
@@ -120,7 +118,6 @@
 .clock { width: 2.72em; padding-left: 0.03em; text-align: left; }
 .dates { font-size: max(0.24em, 1.3rem); text-align: right; }
 .dates small { font-size: max(0.255em, 0.62rem); }
-.controls { top: 90px; bottom: auto; }
 
 @media (max-width: 767px) {
   .front { padding-top: 64px; }

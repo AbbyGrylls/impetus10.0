@@ -3,15 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Info, Calendar, Handshake, Users, Briefcase, ChevronRight, Menu, X } from "lucide-react";
+import { ChevronRight, Menu, X } from "lucide-react";
+import { LINKS } from "./links";
 import useIntroDone from "./useIntroDone";
 import s from "./Chrome.module.css";
-
-// Add Gallery here once app/gallery exists.
-const LINKS = [
-  ["Home", "/", Home], ["About", "/about", Info], ["Events", "/events", Calendar],
-  ["Sponsors", "/sponsors", Handshake], ["Teams", "/teams", Users], ["IAM", "/iam", Briefcase],
-];
 
 export default function Navbar() {
   const path = usePathname();

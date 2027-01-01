@@ -6,7 +6,6 @@ import ArchiveBackground from "../ArchiveBackground/ArchiveBackground";
 import LogoLoader from "./LogoLoader";
 import PaperPile from "./PaperPile";
 import IntroTitle from "./IntroTitle";
-import DebugControls from "./DebugControls";
 import useIntroTimeline from "./useIntroTimeline";
 import s from "./ImpetusIntro.module.css";
 
@@ -16,8 +15,7 @@ const serif = Old_Standard_TT({ subsets: ["latin"], weight: ["400", "700"] });
 
 export default function ImpetusIntro({ children }) {
   const root = useRef(null);
-  const timeline = useRef(null);
-  useIntroTimeline(root, timeline);
+  useIntroTimeline(root);
 
   return (
     <section ref={root} className={s.hero}>
@@ -28,7 +26,6 @@ export default function ImpetusIntro({ children }) {
         <div data-tenth className={s.tenth}><ArchiveBackground veil={0.4} /></div>
         <IntroTitle fontClass={anton.className} metaClass={gothic.className}>{children}</IntroTitle>
       </div>
-      <DebugControls root={root} timeline={timeline} />
     </section>
   );
 }
