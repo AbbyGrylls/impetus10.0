@@ -5,8 +5,8 @@
 .brand b { font-size: 2.7rem; font-weight: 400; letter-spacing: 0.03em; line-height: 1; white-space: nowrap; }
 .brand i { color: #b4520f; font-style: normal; }
 .brand p { display: grid; gap: 1px; margin: 0; padding-left: 1.1rem; border-left: 1px solid rgba(20, 20, 19, 0.35); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.08em; line-height: 1.35; text-transform: uppercase; text-wrap: balance; }
-.logos { display: flex; align-items: center; gap: 1rem; flex: none; font-size: 0.72rem; font-weight: 600; }
-.logos img { height: 50px; width: auto; max-width: 100px; object-fit: contain; }
+.logos { display: flex; align-items: center; gap: 1.3rem; flex: none; }
+.logos img { width: auto; height: 50px; }
 
 /* ---------- Side rail: clamped to the left edge ---------- */
 .rail {
@@ -58,10 +58,15 @@
   .brand { gap: 0.7rem; }
   .brand b { font-size: 2rem; }
   .brand p { padding-left: 0.7rem; font-size: 0.62rem; letter-spacing: 0.05em; line-height: 1.25; }
-  .logos { gap: 0.5rem; }
-  .logos img { height: 32px; max-width: 46px; }
+  .logos { gap: 0.7rem; }
+  .logos img { height: 34px; }
   .burger { display: flex; align-items: center; justify-content: center; position: fixed; z-index: 60; top: 10px; left: 10px; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #121212; color: #fff; }
   .rail { z-index: 58; top: 92px; max-height: calc(100svh - 126px); width: 220px; translate: -110% 0; transition: translate 0.3s; }
   .rail[data-open="true"] { width: 220px; translate: 0 0; }
   .expand { display: none; }
+}
+
+/* Phones have no room for both: the logos stand in for the department lines */
+@media (max-width: 600px) {
+  .brand p { display: none; }
 }
