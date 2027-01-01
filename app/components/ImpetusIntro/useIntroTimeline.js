@@ -3,7 +3,9 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { editions } from "./editions";
-import { LAND, PRESS, TENTH, ZOOM, TILT, OFFSET, SEEN, LOGO } from "./timing";
+import { SPEED, THROW, FLIGHT, FROM, TILT, OFFSET, TENTH, TENTH_TILT, PUSH, PUSH_TIME, STRIKE, DETAILS, SEEN, LOGO } from "./timing";
+
+const LANDED = 0.9; // size of the tenth paper on the desk, before the camera moves in
 
 export default function useIntroTimeline(root, timeline) {
   useEffect(() => {
@@ -19,102 +21,78 @@ export default function useIntroTimeline(root, timeline) {
 
     const ctx = gsap.context((self) => {
       const q = self.selector;
-      const logo = q("[data-logo]")[0];
-      const num = q("[data-num]")[0];
-      const slot = q("[data-slot]")[0];
+      const [tenth] = q("[data-tenth]");
+      const [front] = q("[data-front]");
+      const [pile] = q("[data-pile]");
+      const [bar] = q("[data-bar]");
+      const papers = q("[data-page]");
+      const calm = [q("[data-veil]"), q("[data-patch]")];
+      const both = [tenth, front]; // the paper and the title printed on it
 
-      // Offsets that move the corner logo to the centre of the screen.
-      // Offsets that move the corner badge to the centre of the screen.
-      const r = logo.getBoundingClientRect();
-      const box = el.getBoundingClientRect();
-      const centerScale = Math.min(window.innerWidth * 0.35, 220) / r.width;
-      gsap.set(logo, {
-        x: box.left + window.innerWidth / 2 - r.left - r.width / 2,
-        y: box.top + window.innerHeight / 2 - r.top - r.height / 2,
-        scale: centerScale,
-        autoAlpha: 1,
-      });
+      // Scale at which the tilted paper still covers every corner of the screen
+      const cover = () => {
+        const rad = (TENTH_TILT * Math.PI) / 180;
+        const { clientWidth: w, clientHeight: h } = el;
+        return Math.cos(rad) + Math.sin(rad) * Math.max(w / h, h / w) + 0.01;
+      };
+
+      // The nameplate sits exactly behind the real title
+      const [title] = q("[data-title]");
+      const pad = title.offsetHeight * 0.04;
+      gsap.set(q("[data-band]"), { top: title.parentElement.offsetTop + title.offsetTop - pad, height: title.offsetHeight + pad * 2 });
 
       const tl = gsap.timeline({
         paused: true,
         onComplete: () => {
-          el.dataset.done = "true";
-          zoom.p = 1; render(); // force the final state: X out, number hidden, paper zoomed
-          if (!still) columns.forEach((a) => a.play());
+          gsap.set([...papers, ...both], { willChange: "auto" });
           gsap.set(q("[data-skip]"), { display: "none" });
+          if (!still) columns.forEach((a) => a.play());
+          el.dataset.done = "true"; // unlocks scrolling and brings in the bars
           try { sessionStorage.setItem(SEEN, "1"); } catch { }
         },
       });
-      const count = (n) => () => { num.textContent = `${n}.0`; };
+      tl.timeScale(SPEED);
 
-      tl.to(q("[data-logo]"), { autoAlpha: 0, duration: 0.35 }, 0)
-        .to(q("[data-black]"), { autoAlpha: 0, duration: 0.45 }, 0.25)
-        .fromTo(q("[data-word]"),
-          { clipPath: "inset(0 100% 0 0)" },
-          { clipPath: "inset(0 0% 0 0)", duration: 0.5 }, 0.6);
-      // Editions press in: slow at first, then faster, each at its own angle
-      q("[data-page]").forEach((page, i) => {
+      gsap.set([...papers, ...both], { willChange: "transform" });
+      tl.to(bar, { autoAlpha: 0, duration: 0.2 }, 0);
+
+      // Papers stay solid and come from outside the screen, so they never ghost over each other
+      papers.forEach((page, i) => {
+        const [fx, fy] = FROM[i];
         const [dx, dy] = OFFSET[i];
-        tl.fromTo(page,
-          { autoAlpha: 0, scale: 1.25, rotation: TILT[i] * 1.6, x: `${dx}vw`, y: `${dy}vh` },
-          { autoAlpha: 1, scale: 1, rotation: TILT[i], duration: PRESS[i], ease: "power3.in" }, LAND[i])
-          .call(count(i + 1), [], LAND[i] + PRESS[i]);
+        const spin = fx < 0 ? -28 : 28;
+        tl.set(page, { autoAlpha: 1 }, THROW[i])
+          .fromTo(page,
+            { x: `${fx * 125}vw`, y: `${fy * 125}vh`, rotation: TILT[i] + spin, scale: 1.18 },
+            { x: `${dx}vw`, y: `${dy}vh`, rotation: TILT[i], scale: 1, duration: FLIGHT[i], ease: "power3.out" }, THROW[i]);
+        // The pile gives a little under each new paper
+        if (i) tl.fromTo(papers.slice(0, i), { scale: 1 }, { scale: 0.988, duration: 0.07, yoyo: true, repeat: 1, ease: "power1.out", immediateRender: false, overwrite: false }, THROW[i] + FLIGHT[i] * 0.45);
       });
-      tl.from(q("[data-patch]"), { autoAlpha: 0, duration: 0.6 }, LAND[0]);
 
-      // The tenth paper presses in like the others, then the camera zooms into it.
-      const tenth = q("[data-tenth]")[0];
-      const angle = TILT[9];
-      // Scale at which the tilted paper still covers every corner of the screen.
-      const cover = () => {
-        const rad = (Math.abs(angle) * Math.PI) / 180;
-        const { clientWidth: w, clientHeight: ht } = el;
-        return Math.cos(rad) + Math.sin(rad) * Math.max(w / ht, ht / w) + 0.01;
-      };
-      const zoomAt = TENTH + 1.1;
-      tl.fromTo(tenth, { autoAlpha: 0, scale: 1.12, rotation: angle * 1.6 },
-        { autoAlpha: 1, scale: 0.9, rotation: angle, duration: 0.45, ease: "power3.in" }, TENTH)
-        .call(count(10), [], TENTH + 0.45);
+      tl.set(both, { autoAlpha: 1 }, TENTH)
+        .fromTo(both,
+          { y: "125vh", rotation: TENTH_TILT + 20, scale: LANDED * 1.18 },
+          { y: 0, rotation: TENTH_TILT, scale: LANDED, duration: 0.6, ease: "power3.out" }, TENTH);
 
-      // ONE motion drives the zoom, the number going under the S and the X coming out of it
-      const pile = q("[data-pile]")[0];
-      const xWrap = q("[data-x]")[0];
-      const xSvg = q("[data-x] svg")[0];
-      const clamp = gsap.utils.clamp(0, 1);
-      const zoom = { p: 0 };
-      let target; // measured once, not on every frame
+      // Camera push: the paper fills the screen while its title straightens up
+      tl.to(tenth, { scale: cover, duration: PUSH_TIME, ease: "power3.inOut" }, PUSH)
+        .to(front, { scale: 1, rotation: 0, duration: PUSH_TIME, ease: "power3.inOut" }, PUSH)
+        .from(calm, { autoAlpha: 0, duration: PUSH_TIME * 0.6, ease: "power1.inOut" }, PUSH + PUSH_TIME * 0.2)
+        .to(q("[data-band]"), { autoAlpha: 0, duration: PUSH_TIME * 0.5, ease: "power1.inOut" }, PUSH + PUSH_TIME * 0.35)
+        .to(pile, { scale: 1.25, duration: PUSH_TIME, ease: "power3.inOut" }, PUSH)
+        .set([pile, q("[data-desk]")], { autoAlpha: 0 }, PUSH + PUSH_TIME);
 
-      const render = () => {
-        const p = zoom.p;
-        target ??= cover();
-        const scale = 0.9 + (target - 0.9) * p;
-        gsap.set(tenth, { scale, force3D: true });
-        gsap.set(pile, { scale: scale / 0.9, force3D: true });
-        gsap.set(num, { xPercent: -100 * clamp(p / 0.5) });            // first half: number goes in
-        gsap.set(xSvg, { xPercent: -160 * (1 - clamp((p - 0.5) / 0.5)) }); // second half: X comes out
-        // the X's long lower tail is released only as it arrives
-        xWrap.style.setProperty("--tail", `calc(-1 * var(--gap) - ${0.6 * clamp((p - 0.88) / 0.12)}em)`);
-      };
-      gsap.set(xSvg, { xPercent: -160 });
+      // First slash wipes the number away as it passes, second one completes the X
+      const [up, down] = q("[data-slash]");
+      tl.fromTo(up, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.26, ease: "power2.in" }, STRIKE)
+        .fromTo(q("[data-num]"), { clipPath: "inset(-10% 0% -10% 0%)" }, { clipPath: "inset(-10% 0% -10% 100%)", duration: 0.2, ease: "power1.in" }, STRIKE + 0.08)
+        .set(q("[data-num]"), { autoAlpha: 0 }, STRIKE + 0.28)
+        .fromTo(down, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.2, ease: "power3.out" }, STRIKE + 0.26)
+        .fromTo(title, { x: "0.03em", y: "-0.025em" }, { x: 0, y: 0, duration: 0.45, ease: "elastic.out(1.1, 0.3)", immediateRender: false }, STRIKE + 0.28);
 
-      // Jitter rests and the layers go to the GPU while the camera moves
-      const moving = (on) => () => {
-        el.toggleAttribute("data-zooming", on);
-        gsap.set([tenth, pile], { willChange: on ? "transform" : "auto" });
-      };
+      tl.fromTo(q("[data-after]"), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.09, ease: "power3.out" }, DETAILS);
 
-      tl.call(moving(true), [], zoomAt - 0.15)
-        .to(zoom, { p: 1, duration: ZOOM, ease: "power2.inOut", onUpdate: render }, zoomAt)
-        .set(pile, { autoAlpha: 0 }, zoomAt + ZOOM)
-        .call(moving(false), [], zoomAt + ZOOM)
-        // Only now do the columns start
-        .call(() => { if (!still) columns.forEach((a) => a.play()); }, [], zoomAt + ZOOM)
-        .to(q("[data-after]"), { autoAlpha: 1, duration: 0.5 }, zoomAt + ZOOM - 0.4);
-
-      onResize = () => {
-        target = cover();
-        if (tl.progress() === 1) gsap.set(tenth, { scale: target });
-      };
+      onResize = () => { if (tl.progress() === 1) gsap.set(tenth, { scale: cover() }); };
       window.addEventListener("resize", onResize);
 
       timeline.current = tl;
@@ -123,8 +101,7 @@ export default function useIntroTimeline(root, timeline) {
         return;
       }
 
-      // Real loading: the logo fills with ink as fonts and images arrive
-      // Real loading: keep loading.gif centered until fonts and images finish
+      // Real loading: the line under the logo fills as fonts and images arrive
       const sources = [LOGO, ...editions.map((e) => e.photo).filter(Boolean)];
       const jobs = [
         document.fonts.ready,
@@ -133,13 +110,16 @@ export default function useIntroTimeline(root, timeline) {
           img.src = src;
           return img.decode();
         }),
+        new Promise((ok) => setTimeout(ok, 900)), // long enough to read the logo
       ];
-      Promise.all([
-        ...jobs.map((job) => job.catch(() => { })),
-        new Promise((ok) => setTimeout(ok, 1100)),
-      ]).then(() => {
+      let ready = 0;
+      const step = () => {
+        ready += 1;
+        if (!cancelled) self.add(() => gsap.to(bar.firstElementChild, { scaleX: ready / jobs.length, duration: 0.3, ease: "power2.out" }));
+      };
+      Promise.all(jobs.map((job) => job.catch(() => { }).then(step))).then(() => {
         if (cancelled) return;
-        self.add(() => tl.play());
+        self.add(() => gsap.delayedCall(0.3, () => tl.play()));
       });
     }, root);
 
@@ -147,9 +127,7 @@ export default function useIntroTimeline(root, timeline) {
       cancelled = true;
       window.removeEventListener("resize", onResize);
       ctx.revert();
-      el.removeAttribute("data-zooming");
       columns.forEach((a) => a.play());
     };
   }, [root, timeline]);
-
 }

@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { Anton, League_Gothic, Old_Standard_TT } from "next/font/google";
 import ArchiveBackground from "../ArchiveBackground/ArchiveBackground";
-import PaperBackdrop from "./PaperBackdrop";
 import LogoLoader from "./LogoLoader";
 import PaperPile from "./PaperPile";
 import IntroTitle from "./IntroTitle";
@@ -24,11 +23,10 @@ export default function ImpetusIntro({ children }) {
     <section ref={root} className={s.hero}>
       {/* Everything inside this div jitters */}
       <div className={s.screen}>
-      <PaperBackdrop />
-      <PaperPile fontClass={serif.className} />
-      <div data-tenth className={s.tenth}><ArchiveBackground veil={0.4} /></div>
-      <IntroTitle fontClass={anton.className} metaClass={gothic.className}>{children}</IntroTitle>
-      <LogoLoader />
+        <LogoLoader />
+        <PaperPile fontClass={serif.className} titleClass={anton.className} />
+        <div data-tenth className={s.tenth}><ArchiveBackground veil={0.4} /></div>
+        <IntroTitle fontClass={anton.className} metaClass={gothic.className}>{children}</IntroTitle>
       </div>
       <DebugControls root={root} timeline={timeline} />
     </section>
